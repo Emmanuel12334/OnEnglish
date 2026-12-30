@@ -77,7 +77,7 @@ h1,h2,p{margin:0}svg{display:block}.ic{width:22px;height:22px;fill:none;stroke:c
 .tag{border-radius:9px;padding:5px 9px;font-weight:600;font-size:16px}
 .key{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px;margin-top:14px;color:var(--dim)}.key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px}
 .two{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
-.ft{width:100%;height:100%;object-fit:cover;display:block}.pic.f{padding:0!important}.stage .pic.f{height:clamp(200px,33vh,310px)}.op .pic.f{height:112px}.op .pic.f .ft{border-radius:10px}.op:has(.f){padding:5px}
+.ft{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}.pic.f{padding:0!important}.stage .pic.f{height:clamp(200px,33vh,310px)}.op .pic.f{height:112px}.op .pic.f .ft{border-radius:10px}.op:has(.f){padding:5px}
 .stage{position:relative}.cf{position:absolute;right:8px;bottom:8px;background:#17151cb8;color:#fff;font-size:13px;text-decoration:none;border-radius:8px;padding:4px 9px}
 .tiles.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.dos .pic{height:104px}.dos .tile b{font-size:17px}.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cats .tile{padding:9px 9px 11px}.cats .pic{height:104px}.cats .tile b{font-size:17px}
 .pg{max-width:760px;margin:auto;padding:26px 18px 120px}.pg>h1{font-size:clamp(32px,9vw,42px);line-height:1.05;letter-spacing:-.03em;margin-bottom:16px}.sub{color:var(--dim);margin:-8px 0 14px}
@@ -270,8 +270,8 @@ const CHICAS=new Set('a an the to of and in on at is are am i it for with as or 
 const weak=()=>Object.entries(P.w).filter(([k,v])=>v[0]<2&&!CHICAS.has(k.toLowerCase())).sort((a,b)=>a[1][0]-b[1][0]||b[1][1]-a[1][1]).slice(0,24);
 
 /* ───────── cuenta de Google: cada quien con su propio progreso ───────── */
-let U=null,Cu=null,nube='';const conCuenta=false;// se enciende con CUENTA en mod.py
-const VERSION='3.0';
+let U=null,Cu=null,nube='';const conCuenta=conFotos;// se enciende con CUENTA en mod.py
+const VERSION='3.1';
 const META=()=>P.o?.m||10,nombre=()=>(P.o?.n||U?.name||'').split(' ')[0];
 const ajuste=o=>{P.o={...P.o,...o,a:Date.now()};save()};
 const textoNube=()=>({ok:'Progreso guardado en tu cuenta.',va:'Guardando…',no:'Sin conexión. Se guardará al volver.'})[nube]||'Conectando…';
@@ -280,14 +280,16 @@ const llave=()=>U?KEY+':'+U.uid:KEY;
 const vacio=()=>({i:{},w:{},r:{},s:{},d:{},o:{}});
 const plazo=(p,ms=12000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('tiempo')),ms))]);
 async function publicar(){if(!U||!P.o?.c)return;const l=L.find(x=>x.id===(pos.last||'').split('-')[0]);await plazo(Cu.escribir('onenglish_comunidad/'+U.uid,{n:(P.o?.n||U.name||'Alguien').slice(0,30),r:racha(),t:nCom(),e:nEje(),u:l?l.n.slice(0,40):'',a:Date.now()}))}
-async function subir(){const u=U;if(!u||saving)return;saving=true;setNube('va');
+async function subir(){const u=U;if(!u||saving)return;if(!Cu)return setNube('no');saving=true;setNube('va');
   try{const v=await plazo(Cu.leer(`users/${u.uid}/onenglish/progreso`));if(U!==u)return;const antes=v?.j?JSON.parse(v.j):{};P=merge(P,antes);put(llave(),P);const j=JSON.stringify(P);
     if(j!==JSON.stringify(merge(vacio(),antes)))await plazo(Cu.escribir(`users/${u.uid}/onenglish/progreso`,{j,a:Date.now()}));if(U===u)setNube('ok');publicar().catch(()=>{});return true}catch{if(U===u)setNube('no')}finally{saving=false}}
-async function cambio(u){if((u?.uid||'')===(U?.uid||''))return;
+async function cambio(u){put('ingles-quien',u);if((u?.uid||'')===(U?.uid||'')){if(u){U=u;await subir();render0()}return}
   if(U)put(llave(),P);
   if(u){const suelto=U?{}:P;U=u;// lo hecho sin cuenta pasa a la primera cuenta que entra
     P=merge(merge(vacio(),await pasar({...vacio(),...get(KEY+':'+u.uid,{})})),suelto);put(llave(),P);put(KEY,vacio());gente=null;genteT=0;render0();await subir();render0()}
   else{U=null;P=merge(vacio(),get(KEY,{}));gente=null;pos={};put(KP,pos);render0()}}
+// sin internet se sigue viendo el progreso de quien ya había entrado en este teléfono
+if(conCuenta){const q=get('ingles-quien',null);if(q?.uid){U=q;P=merge(vacio(),get(llave(),{}))}}
 // repinta solo si no está en medio de un ejercicio
 const render0=()=>{if(!route())render()};
 
@@ -623,7 +625,7 @@ if(!noSynth)speechSynthesis.getVoices();
 // el progreso guardado con la numeración anterior pasa a las mismas frases de ahora
 let VJ=null;const viejas=o=>Object.keys(o.i||{}).some(k=>/-[fw]\d[pt]?$/.test(k)&&!L[0].c0.includes(L.find(l=>l.id===k.split('-')[0])?.c0));
 async function pasar(o){if(!viejas(o))return o;VJ||=await bajar('datos/viejo.json').catch(()=>({}));const i={};for(const k in o.i){const m=k.match(/^(.+-[fw]\d)([pt]?)$/),v=m&&VJ[m[1]];if(v)i[v+m[2]]=o.i[k];else if(!m||L.find(l=>l.id===k.split('-')[0])?.c0==='Para empezar')i[k]=o.i[k]}return{...o,i}}
-P=await pasar(P);put(KEY,P);
+P=await pasar(P);put(llave(),P);
 render();
 
 /* ───────── lo que da la app de Claude ───────── */
@@ -631,7 +633,7 @@ render();
   c.use('tts').then(t=>tts=t).catch(()=>{});
   c.use('permissions').then(async p=>{const s=p?.state&&await p.state('microphone');if(s==='granted')permitido=true;if(s==='unavailable'){sinMic=true;if(!G)redraw()}}).catch(()=>{});
   try{const[db,u]=await Promise.all([c.use('db'),c.use('user')]);const id=db&&u&&await u.id();if(!id)return;doc=db.doc(`data/users/${id}/progress`);if(await sync()&&!route())render()}catch{}})();
-if(conCuenta)import('./cuenta.js').then(m=>m.abrir(cambio)).then(c=>{Cu=c;document.querySelectorAll('.goo').forEach(b=>b.disabled=false)}).catch(()=>{});
+if(conCuenta)import('./cuenta.js').then(m=>m.abrir(c=>Cu=c,cambio)).then(()=>{document.querySelectorAll('.goo').forEach(b=>b.disabled=false)}).catch(()=>{});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&U)subir().then(()=>render0())});
 })();
 </script>
@@ -642,7 +644,8 @@ if('serviceWorker'in navigator){let habia=!!navigator.serviceWorker.controller,r
 const avisa=async()=>{if(!reg?.waiting||!navigator.serviceWorker.controller||!nv.hidden||luego)return;let n=[];try{n=(await(await fetch('novedades.json?'+Date.now(),{cache:'no-store'})).json()).n}catch{}
  const u=nv.querySelector('ul');u.textContent='';for(const t of n){const l=document.createElement('li');l.textContent=t;u.append(l)}nv.hidden=false};
 document.getElementById('luego').onclick=()=>{luego=true;nv.hidden=true};
-document.getElementById('ya').onclick=e=>{e.target.textContent='Actualizando…';reg.waiting?reg.waiting.postMessage('ya'):location.reload()};
+// antes de cambiar, mira si salió otra todavía más nueva, para no actualizar dos veces
+document.getElementById('ya').onclick=async e=>{e.target.disabled=true;e.target.textContent='Actualizando…';try{await Promise.race([(async()=>{await reg.update();await instala(reg.installing)})(),new Promise(r=>setTimeout(r,20000))])}catch{}reg.waiting?reg.waiting.postMessage('ya'):location.reload()};
 const instala=w=>new Promise(r=>{if(!w)return r();w.addEventListener('statechange',()=>{if(w.state!=='installing')r()})});
 navigator.serviceWorker.register('sw.js').then(r=>{reg=r;avisa();r.addEventListener('updatefound',()=>instala(r.installing).then(avisa))});
 window.buscarVersion=async()=>{luego=false;try{await reg?.update()}catch{return false}await instala(reg?.installing);await avisa();return!!reg?.waiting};
