@@ -98,6 +98,8 @@ h1,h2,p{margin:0}svg{display:block}.ic{width:22px;height:22px;fill:none;stroke:c
 .gru{display:flex;gap:8px;overflow-x:auto;margin:14px -18px;padding:0 18px;scrollbar-width:none}.gru button{flex:none;min-height:46px;padding:0 16px;border-radius:23px;background:var(--soft);font-weight:500}.gru [aria-pressed=true]{background:var(--ink);color:var(--bg)}.subt{font-size:20px;margin:22px 0 12px}
 .mic .rec{grid-column:1/-1;justify-self:center;margin:auto}.nv{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:center;margin-bottom:10px}.nv .cnt,.nv .seg{margin:0}.nv .seg{margin-bottom:7px}.nv .cnt{justify-content:center;text-align:center}.nv .arr{width:48px;height:48px}.vuelve{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500;background:light-dark(#fff0b8,#3d3411);border-radius:12px;padding:9px 12px;margin:0 0 12px}.vuelve .ic{width:18px;height:18px;flex:none}.am{font-size:15px;margin:14px 0 0}
 .box:not(.ok) .wd,.pool .wd{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.pool .wd.ido{opacity:.22}.box .wd.ido{display:none}.stage.chica .pic,.stage.chica .pic.f{height:clamp(120px,20vh,230px)}.vuelo{position:fixed;z-index:8;margin:0;pointer-events:none;box-shadow:0 10px 26px #0006;border-color:var(--ink);transition:none}.sitio{height:46px;border-radius:13px;background:var(--line);flex:none;max-width:100%}
+.cx{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:#26232d;border-radius:14px;padding:6px 12px 6px 6px;margin-top:12px;text-align:left}.cx>button{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;background:#37333f;color:#fff}.cx p{margin:0;font-size:19px;line-height:1.35;color:#fff}.cx p button{font:inherit;color:inherit;padding:3px 0;text-align:left}.cx .es{color:#ffd43b;font-weight:600}
+.glo{position:absolute;left:10px;bottom:10px;width:112px;background:#17151c;color:#fff;border-radius:14px;padding:5px;text-align:center;box-shadow:0 4px 14px #0006;z-index:2}.stage .glo .pic,.stage .glo .pic.f{height:84px!important;width:100%;border-radius:10px;overflow:hidden;background:#fff;padding:6px;margin:0}.stage .glo .pic.f{padding:0}.glo b{display:block;font-size:15px;line-height:1.5}
 details.card{display:block;border:0;margin-top:0;padding:8px 16px}details.card>*+*{margin-top:10px}details.card .btn{width:100%}details.card .btn:not(.main){background:var(--line)}
 .cual{display:grid;gap:6px;margin-top:14px;font-size:14px;color:var(--dim)}.cual select{height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
 .stage.chica{position:sticky;top:0;z-index:3}.oyef{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:50%;background:#17151c;color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px #0006,inset 0 0 0 1px #ffffff33}.oyef .ic{width:26px;height:26px}
@@ -126,94 +128,96 @@ details.card{display:block;border:0;margin-top:0;padding:8px 16px}details.card>*
 // palabra | español | cómo suena | imagen
 // sujeto | presente | base | pasado | am/is/are | resto | español: hoy/ayer/will/going to | resto en español | imagen
 const L=[
-{id:'bici',n:'La bicicleta',c:'#ff9fc6',w:`bike|bicicleta|báik|bike
-seat|asiento|síit|bike:seat
-handlebars|manubrio|jándel-bars|bike:bars
-brakes|frenos|bréiks|bike:brakes
-wheels|ruedas|uíils|bike:wheels
-pedals|pedales|pédols|bike:pedals`,f:`This|is|be|was|is|my bike|Esta es/Esta era/Esta será/Esta va a ser|mi bicicleta|bike
-I|sit|sit|sat|am|on the seat|Me siento/Me senté/Me sentaré/Voy a sentarme|en el asiento|bike:seat
-I|squeeze|squeeze|squeezed|am|the brakes to stop the bike|Aprieto/Apreté/Apretaré/Voy a apretar|los frenos para parar la bici|bike:brakes
-She|holds|hold|held|is|the handlebars|Ella agarra/Ella agarró/Ella agarrará/Ella va a agarrar|el manubrio|bike:bars
-The wheels|are|be|were|are|new|Las ruedas son/Las ruedas eran/Las ruedas serán/Las ruedas van a ser|nuevas|bike:wheels
-He|pushes|push|pushed|is|the pedals|Él empuja/Él empujó/Él empujará/Él va a empujar|los pedales|bike:pedals`},
-{id:'cocina',n:'La cocina',c:'#ffb48a',w:`egg|huevo|eg|egg
-bread|pan|bred|bread
-coffee|café|cófi|hot_beverage
-rice|arroz|ráis|cooked_rice
-soup|sopa|sup|pot_of_food
-spoon|cuchara|spuun|spoon`,f:`I|cook|cook|cooked|am|two eggs|Cocino/Cociné/Cocinaré/Voy a cocinar|dos huevos|cooking+egg
-He|drinks|drink|drank|is|coffee|Él toma/Él tomó/Él tomará/Él va a tomar|café|hot_beverage
-We|eat|eat|ate|are|rice|Comemos/Comimos/Comeremos/Vamos a comer|arroz|cooked_rice+spoon
-She|cuts|cut|cut|is|the bread|Ella corta/Ella cortó/Ella cortará/Ella va a cortar|el pan|bread+kitchen_knife
-The soup|is|be|was|is|hot|La sopa está/La sopa estaba/La sopa estará/La sopa va a estar|caliente|pot_of_food
-I|wash|wash|washed|am|the spoon|Lavo/Lavé/Lavaré/Voy a lavar|la cuchara|spoon+bubbles`},
-{id:'casa',n:'Mi casa',c:'#b9b4ff',w:`door|puerta|dor|door
-window|ventana|uíndou|window
-bed|cama|bed|bed
-key|llave|kii|key
-chair|silla|cher|chair
-couch|sofá|káuch|couch_and_lamp`,f:`I|open|open|opened|am|the door|Abro/Abrí/Abriré/Voy a abrir|la puerta|door+key
-She|closes|close|closed|is|the window|Ella cierra/Ella cerró/Ella cerrará/Ella va a cerrar|la ventana|window
-I|sleep|sleep|slept|am|in my bed|Duermo/Dormí/Dormiré/Voy a dormir|en mi cama|bed+zzz
-He|finds|find|found|is|the key|Él encuentra/Él encontró/Él encontrará/Él va a encontrar|la llave|key+magnifying_glass_tilted_left
-We|clean|clean|cleaned|are|the house|Limpiamos/Limpiamos/Limpiaremos/Vamos a limpiar|la casa|house+broom
-They|fix|fix|fixed|are|the chair|Ellos arreglan/Ellos arreglaron/Ellos arreglarán/Ellos van a arreglar|la silla|chair+hammer`},
-{id:'ciudad',n:'La ciudad',c:'#8fd0f5',w:`car|carro|car|automobile
-bus|autobús|bas|bus
-traffic light|semáforo|tráfic láit|vertical_traffic_light
-airplane|avión|érplein|airplane
-money|dinero|máni|money_with_wings
-hospital|hospital|jóspitol|hospital`,f:`I|drive|drive|drove|am|my car|Manejo/Manejé/Manejaré/Voy a manejar|mi carro|automobile
-We|take|take|took|are|the bus|Tomamos/Tomamos/Tomaremos/Vamos a tomar|el autobús|bus
-The light|is|be|was|is|red|La luz está/La luz estaba/La luz estará/La luz va a estar|en rojo|vertical_traffic_light+red_circle
-She|goes|go|went|is|to the hospital|Ella va/Ella fue/Ella irá/Ella va a ir|al hospital|hospital
-I|buy|buy|bought|am|a ticket|Compro/Compré/Compraré/Voy a comprar|un boleto|ticket+money_with_wings
-They|walk|walk|walked|are|to the park|Ellos caminan/Ellos caminaron/Ellos caminarán/Ellos van a caminar|al parque|deciduous_tree+person_walking`},
-{id:'ropa',n:'La ropa',c:'#ff9d94',w:`shirt|camisa|shert|t-shirt
-shoes|zapatos|shuus|running_shoe
-pants|pantalones|pants|jeans
-hat|sombrero|jat|top_hat
-glasses|lentes|gláses|glasses
-coat|abrigo|cóut|coat`,f:`I|wear|wear|wore|am|a green shirt|Uso/Usé/Usaré/Voy a usar|una camisa verde|t-shirt
-He|buys|buy|bought|is|new shoes|Él compra/Él compró/Él comprará/Él va a comprar|zapatos nuevos|shopping_bags+running_shoe
-She|washes|wash|washed|is|her pants|Ella lava/Ella lavó/Ella lavará/Ella va a lavar|sus pantalones|jeans+bubbles
-My hat|is|be|was|is|black|Mi sombrero es/Mi sombrero era/Mi sombrero será/Mi sombrero va a ser|negro|top_hat
-I|lose|lose|lost|am|my glasses|Pierdo/Perdí/Perderé/Voy a perder|mis lentes|glasses+magnifying_glass_tilted_left
-They|need|need|needed|are|a coat|Ellos necesitan/Ellos necesitaron/Ellos necesitarán/Ellos van a necesitar|un abrigo|coat`},
-{id:'dia',n:'Mi día',c:'#ecd2ab',w:`phone|teléfono|fóun|mobile_phone
-computer|computadora|compiúter|laptop
-book|libro|buk|open_book
-clock|reloj|clok|alarm_clock
-dog|perro|dog|dog
-friends|amigos|frends|people_hugging`,f:`I|wake|wake|woke|am|up early|Me despierto/Me desperté/Me despertaré/Voy a despertarme|temprano|alarm_clock+sunrise
-I|work|work|worked|am|on my computer|Trabajo/Trabajé/Trabajaré/Voy a trabajar|en mi computadora|laptop
-She|reads|read|read|is|a book|Ella lee/Ella leyó/Ella leerá/Ella va a leer|un libro|open_book
-He|walks|walk|walked|is|the dog|Él pasea/Él paseó/Él paseará/Él va a pasear|al perro|dog
-We|call|call|called|are|our friends|Llamamos/Llamamos/Llamaremos/Vamos a llamar|a nuestros amigos|people_hugging+telephone_receiver
-I|am|be|was|am|tired|Estoy/Estaba/Estaré/Voy a estar|cansado|tired_face+zzz`}];
+{id:'bici',n:'The bicycle',c:'#ff9fc6',w:`bike|This is my bike.|bike
+seat|I sit on the seat.|bike:seat
+handlebars|My hands are on the handlebars.|bike:bars
+brakes|The brakes stop the bike.|bike:brakes
+wheels|A bike has two wheels.|bike:wheels
+pedals|My feet are on the pedals.|bike:pedals`,f:`This|is|be|was|is|my bike|bike
+I|sit|sit|sat|am|on the seat|bike:seat
+The brakes|stop|stop|stopped|are|the bike|bike:brakes
+My hands|are|be|were|are|on the handlebars|bike:bars
+The wheels|are|be|were|are|round|bike:wheels
+My feet|push|push|pushed|are|the pedals|bike:pedals`},
+{id:'cocina',n:'The kitchen',c:'#ffb48a',w:`egg|The egg is in the pan.|egg
+bread|I eat bread.|bread
+coffee|The coffee is hot.|hot_beverage
+rice|The rice is white.|cooked_rice
+soup|The soup is in the bowl.|pot_of_food
+spoon|I eat soup with a spoon.|spoon`,f:`I|cook|cook|cooked|am|an egg|cooking+egg
+I|drink|drink|drank|am|coffee|hot_beverage
+We|eat|eat|ate|are|rice|cooked_rice+spoon
+I|cut|cut|cut|am|the bread|bread+kitchen_knife
+The soup|is|be|was|is|hot|pot_of_food
+I|wash|wash|washed|am|the spoon|spoon+bubbles`},
+{id:'casa',n:'The house',c:'#b9b4ff',w:`door|I open the door.|door
+window|I look out the window.|window
+bed|I sleep in my bed.|bed
+key|I open the door with my key.|key
+chair|I sit on the chair.|chair
+couch|We sit on the couch.|couch_and_lamp`,f:`I|open|open|opened|am|the door|door+key
+The window|is|be|was|is|closed|window
+I|sleep|sleep|slept|am|in my bed|bed+zzz
+I|find|find|found|am|my key|key+magnifying_glass_tilted_left
+We|clean|clean|cleaned|are|the house|house+broom
+I|sit|sit|sat|am|on the chair|chair`},
+{id:'ciudad',n:'The city',c:'#8fd0f5',w:`car|The car is white.|automobile
+bus|The bus is red.|bus
+traffic light|The traffic light is red. Stop!|vertical_traffic_light
+airplane|The airplane is on the ground.|airplane
+money|I need money to buy food.|money_with_wings
+hospital|Doctors work in the hospital.|hospital`,f:`I|drive|drive|drove|am|my car|automobile
+We|take|take|took|are|the bus|bus
+The light|is|be|was|is|red|vertical_traffic_light+red_circle
+The doctor|goes|go|went|is|to the hospital|hospital
+I|buy|buy|bought|am|a ticket|ticket+money_with_wings
+We|walk|walk|walked|are|in the park|deciduous_tree+person_walking`},
+{id:'ropa',n:'The clothes',c:'#ff9d94',w:`shirt|I wear a shirt to work.|t-shirt
+shoes|The shoes are red.|running_shoe
+pants|The man wears brown pants.|jeans
+hat|The hat is on my head.|top_hat
+glasses|I wear glasses to read.|glasses
+coat|I wear a coat in winter.|coat`,f:`I|wear|wear|wore|am|a brown shirt|t-shirt
+He|wears|wear|wore|is|red shoes|running_shoe
+The man|wears|wear|wore|is|brown pants|jeans
+My hat|is|be|was|is|gray|top_hat
+I|clean|clean|cleaned|am|my glasses|glasses+bubbles
+The coat|is|be|was|is|long and green|coat`},
+{id:'dia',n:'My day',c:'#ecd2ab',w:`phone|I call my mother on the phone.|mobile_phone
+computer|I work on my computer.|laptop
+book|I read a book.|open_book
+clock|What time is it? Look at the clock.|alarm_clock
+dog|I love my dog.|dog
+friends|Friends help each other.|people_hugging`,f:`I|wake|wake|woke|am|up at six|h:6:00
+I|work|work|worked|am|on my computer|laptop
+I|read|read|read|am|the newspaper|newspaper
+I|walk|walk|walked|am|with my dog|dog
+I|call|call|called|am|my friend|telephone_receiver
+I|sleep|sleep|slept|am|at night|sleeping_face`}];
 for(const l of L){
-  l.w=l.w.split('\n').map((x,i)=>{const[e,s,h,img]=x.split('|');return{id:l.id+'-w'+i,e,s,h,img}});
-  l.f=l.f.split('\n').map((x,i)=>{const[S,V,B,P,be,R,es,er,img]=x.split('|'),E=es.split('/').map(v=>v+' '+er);
-    return{id:l.id+'-f'+i,e:`${S} ${V} ${R}`,s:E[0],img,S,V,B,P,be,R,E,past:`${S} ${P} ${R}`,will:`${S} will ${B} ${R}`,going:`${S} ${be} going to ${B} ${R}`}})}
-for(const l of L){l.c0='Para empezar';l.en='';l.i=l.id==='bici'?'bike':{cocina:'cooking',casa:'house',ciudad:'bus',ropa:'running_shoe',dia:'alarm_clock'}[l.id]}
+  l.w=l.w.split('\n').map((x,i)=>{const[e,c,img]=x.split('|');return{id:l.id+'-w'+i,e,c,img}});
+  l.f=l.f.split('\n').map((x,i)=>{const[S,V,B,P,be,R,img]=x.split('|');
+    return{id:l.id+'-f'+i,e:`${S} ${V} ${R}`,img,S,V,B,P,be,R,past:`${S} ${P} ${R}`,will:`${S} will ${B} ${R}`,going:`${S} ${be} going to ${B} ${R}`}})}
+for(const l of L){l.c0='Para empezar';l.i=l.id==='bici'?'bike':{cocina:'cooking',casa:'house',ciudad:'bus',ropa:'running_shoe',dia:'alarm_clock'}[l.id]}
 const bajar=async u=>{for(let k=0;;k++)try{const r=await fetch(u);if(!r.ok)throw 0;return await r.json()}catch(e){if(k>2)throw e;await new Promise(r=>setTimeout(r,600*(k+1)))}};
 // las fotos vienen de Wikimedia Commons; dentro de Claude no se permiten y quedan los dibujos
 const conFotos=/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const fkey=w=>{const k=String(w||'').toLowerCase().replace(/[^a-z]/g,'');return FO[k]?k:''};
-let T,DIC,DIB,CO,PR={},FO={};try{const[a,b,f,co]=await Promise.all([bajar('datos/temas.json'),bajar('datos/voces.json'),conFotos?bajar('datos/fotos.json').catch(()=>({})):{},bajar('datos/conceptos.json')]);FO=f;T=a;CO=co;DIC=b.dic;PR=b.par||{};DIB=b.dib}catch{document.getElementById('app').innerHTML='<p class="load">No pude cargar los temas. Revisa tu conexión y vuelve a abrir la app.</p>';return}
-for(const l of L){const[t,...f]={bici:['bicycle','bicycle'],cocina:['kitchen','egg','coffee','rice','bread','soup','spoon'],casa:['house','door','window','bed','','house','chair'],ciudad:['city','car','bus','','hospital','','park'],ropa:['clothes','','shoes','pants','','glasses'],dia:['clock','clock','','book','dog']}[l.id];l.fk=fkey(t);l.w.forEach(w=>w.fk=fkey(w.e==='bike'?'bicycle':w.e));l.f.forEach((x,i)=>x.fk=fkey(f[i]))}
+let T,DIC,DIB,CO,GL={},PR={},FO={};try{const[a,b,f,co]=await Promise.all([bajar('datos/temas.json'),bajar('datos/voces.json'),conFotos?bajar('datos/fotos.json').catch(()=>({})):{},bajar('datos/conceptos.json')]);FO=f;T=a;CO=co;DIC=b.dic;PR=b.par||{};GL=b.glo||{};DIB=b.dib}catch{document.getElementById('app').innerHTML='<p class="load">No pude cargar los temas. Revisa tu conexión y vuelve a abrir la app.</p>';return}
+for(const l of L){const[t,...f]={bici:['bicycle','bicycle'],cocina:['kitchen','egg','coffee','rice','bread','soup','spoon'],casa:['house','door','window','bed','key','house','chair'],ciudad:['city','car','bus','','hospital','','park'],ropa:['clothes','shirt','shoes','pants','hat','glasses','coat'],dia:['clock','','computer','read','dog','call','sleep']}[l.id];l.fk=fkey(t);l.w.forEach(w=>w.fk=fkey(w.e==='bike'?'bicycle':w.e));l.f.forEach((x,i)=>x.fk=fkey(f[i]))}
 const PAL=['#ffb48a','#8fd0f5','#b9b4ff','#ff9fc6','#ecd2ab','#ff9d94','#9fdcc9'],cats=['Para empezar','Sonidos difíciles'],TX=Object.fromEntries(T.map(t=>[t.id,t]));
-const mk=(id,f,img)=>{const o={id:id+'-f'+f.i,e:f.e,s:f.s,img};if(f.v){const[S,V,B,P,be,R]=f.v,j=(...a)=>a.filter(Boolean).join(' ');Object.assign(o,{S,V,B,P,be,R,past:j(S,P,R),will:j(S,'will',B,R),going:j(S,be,'going to',B,R)})}return o};
+const mk=(id,f,img)=>{const o={id:id+'-f'+f.i,e:f.e,img};if(f.v){const[S,V,B,P,be,R]=f.v,j=(...a)=>a.filter(Boolean).join(' ');Object.assign(o,{S,V,B,P,be,R,past:j(S,P,R),will:j(S,'will',B,R),going:j(S,be,'going to',B,R)})}return o};
+// la frase que mejor cuenta lo que se ve en la foto de esa palabra
+const ejem=t=>(t.f.find(f=>f.e.toLowerCase().includes(t.w.toLowerCase()))||t.f[0]).e;
 for(const t of T){let k=cats.indexOf(t.c);if(k<0)k=cats.push(t.c)-1;const C=t.w[0].toUpperCase()+t.w.slice(1);
-  if(t.tip){const g=w=>DIB[w]?w:'speaking_head';L.push({id:t.id,n:C,sp:t.s,c0:t.c,c:'#c9c2ff',i:t.id==='sonth'||t.id==='sondh'?'tongue':t.id==='sonz'?'ear':'mouth',tip:t.tip,par:t.par,w:t.pal.map(([e,s2])=>{const p=t.par.find(p=>p.includes(e)),o=p&&p.find(x=>x!==e);return{id:t.id+'-w'+e.toLowerCase(),e,s:s2,img:g(e),otra:o}}),f:t.f.map(f=>mk(t.id,f,'speaking_head'))});continue}
-  L.push({id:t.id,n:C,sp:t.s,fk:fkey(t.id),c0:t.c,c:PAL[k%PAL.length],i:t.i,w:[t,...t.x.map(x=>TX[x])].map(x=>({id:t.id+'-w'+x.id,e:x.w,s:x.s,h:x.h,img:x.i,fk:fkey(x.id)})),
+  if(t.tip){L.push({id:t.id,n:C,sp:t.s,c0:t.c,c:'#c9c2ff',i:t.id==='sonth'||t.id==='sondh'?'tongue':t.id==='sonz'?'ear':'mouth',tip:t.tip,par:t.par,w:t.pal.map(p=>{const q=t.par.find(x=>x.includes(p.e));return{id:t.id+'-w'+p.e.toLowerCase(),e:p.e,h:p.h,c:p.c,img:p.i,fk:fkey(p.k),otra:q&&q.find(x=>x!==p.e)}}),f:t.f.map(f=>mk(t.id,f,'speaking_head'))});continue}
+  L.push({id:t.id,n:C,fk:fkey(t.id),c0:t.c,c:PAL[k%PAL.length],i:t.i,w:[t,...t.x.map(x=>TX[x])].map(x=>({id:t.id+'-w'+x.id,e:x.w,h:x.h,c:ejem(x),img:x.i,fk:fkey(x.id)})),
     f:t.f.map(f=>({...mk(t.id,f,t.i),fk:fkey(t.id)}))})}
 // el método: primero ver, luego hablar, luego armar la frase; al final, pasarla a otros tiempos
 // conceptos: números, tiempos, verbos, adjetivos y lo básico
 const COL={'Números':'#8fd0f5','Tiempos':'#ffb48a','Verbos':'#9fdcc9','Adjetivos':'#ff9fc6','Lo básico':'#ecd2ab'};
-for(const c of CO)L.push({id:c.id,n:c.n,sp:c.s,c0:c.g,g0:c.g,c:COL[c.g],tip:c.tip,fk:fkey(c.w[0].k),i:c.w[0].img,w:c.w.map((x,i)=>({id:c.id+'-w'+i,e:x.e,s:x.s,img:x.img,fk:fkey(x.k)})),
-  f:c.f.map((x,i)=>{const o={id:c.id+'-f'+i,e:x.e,s:x.s,img:x.img,fk:fkey(x.k)};if(x.v){const[S,V,B,P2,be,R]=x.v,j=(...a)=>a.filter(Boolean).join(' ');Object.assign(o,{S,V,B,P:P2,be,R,past:j(S,P2,R),will:j(S,'will',B,R),going:j(S,be,'going to',B,R)})}return o})});
+for(const c of CO)L.push({id:c.id,n:c.n,c0:c.g,g0:c.g,c:COL[c.g],tip:c.tip,fk:fkey(c.w[0].k),i:c.w[0].img,w:c.w.map((x,i)=>({id:c.id+'-w'+i,e:x.e,c:x.c,img:x.img,fk:fkey(x.k)})),
+  f:c.f.map((x,i)=>{const o={id:c.id+'-f'+i,e:x.e,img:x.img,fk:fkey(x.k)};if(x.v){const[S,V,B,P2,be,R]=x.v,j=(...a)=>a.filter(Boolean).join(' ');Object.assign(o,{S,V,B,P:P2,be,R,past:j(S,P2,R),will:j(S,'will',B,R),going:j(S,be,'going to',B,R)})}return o})});
 const GR=['Sustantivos','Verbos','Adjetivos','Números','Tiempos','Lo básico'],grupo=l=>l.g0||{'Acciones':'Verbos','Cómo es o está':'Adjetivos','Para empezar':'Lo básico','Sonidos difíciles':'Lo básico'}[l.c0]||'Sustantivos';
 const TAB={ver:'Ver',hablar:'Hablar',armar:'Armar',tiempos:'Tiempos'};
 const conT=l=>l.f.filter(f=>f.B).slice(0,3),tabsDe=l=>Object.keys(TAB).filter(k=>k!=='tiempos'||conT(l).length);
@@ -275,7 +279,7 @@ const weak=()=>Object.entries(P.w).filter(([k,v])=>v[0]<2&&!CHICAS.has(k.toLower
 
 /* ───────── cuenta de Google: cada quien con su propio progreso ───────── */
 let U=null,Cu=null,nube='';const conCuenta=conFotos;// se enciende con CUENTA en mod.py
-const VERSION='3.2';
+const VERSION='3.3';
 const META=()=>P.o?.m||10,nombre=()=>(P.o?.n||U?.name||'').split(' ')[0];
 const ajuste=o=>{P.o={...P.o,...o,a:Date.now()};save()};
 const textoNube=()=>({ok:'Progreso guardado en tu cuenta.',va:'Guardando…',no:'Sin conexión. Se guardará al volver.'})[nube]||'Conectando…';
@@ -351,10 +355,10 @@ let sinMic=!navigator.mediaDevices?.getUserMedia,why='',G=null,listening=false,r
 const goTo=h=>{if(location.hash.slice(1)===h)render();else location.hash=h};
 function route(){const h=location.hash.slice(1);if(h==='repaso')return{t:'repaso',l:{id:'repaso',n:'Para repasar',c:'#8fd0f5'},key:h};const[a,b]=h.split('-'),l=L.find(x=>x.id===a);return l&&TAB[b]&&tabsDe(l).includes(b)?{l,t:b,key:h}:null}
 function base(r){if(r.t==='hablar')return[...r.l.w,...r.l.f];
-  if(r.t==='armar')return r.l.f.slice(0,r.l.g0?9:3).map(f=>({id:f.id+'o',k:'ord',e:f.e,s:f.s,img:f.img,fk:f.fk}));
-  if(r.t==='repaso')return rev||=[...toca().slice(0,14).map(id=>({...IX.get(id),rv:1})),...weak().slice(0,10).map(([w,v])=>{const it=find(v[2]);return{pal:w,rv:1,id:'',e:w,s:it&&it.e.includes(' ')?`Sale en: ${it.e}`:it?.s||'',img:it?.img||'bike'}})];
+  if(r.t==='armar')return r.l.f.slice(0,r.l.g0?9:3).map(f=>({id:f.id+'o',k:'ord',e:f.e,img:f.img,fk:f.fk}));
+  if(r.t==='repaso')return rev||=[...toca().slice(0,14).map(id=>({...IX.get(id),rv:1})),...weak().slice(0,10).map(([w,v])=>{const it=find(v[2]);return{pal:w,rv:1,id:'',e:w,c:it?.e.includes(' ')?it.e:it?.c,img:it?.img||'speaking_head',fk:it?.fk||''}})];
   if(r.t==='ver'){const u=r.l.w.filter((w,i,a)=>a.findIndex(x=>x.img===w.img&&x.fk===w.fk)===i);
-    return[...r.l.w.map(w=>({...w,id:w.id+'v',de:w.id,k:'mira'})),...(r.l.par?.length?r.l.par.map((p,i)=>({id:r.l.id+'-o'+i,k:'par',e:p[(P.i[r.l.id+'-o'+i]??0)%2],ops:p,img:'ear'})):u.slice(0,r.l.g0?6:4).map(w=>({id:w.id+'o',k:'pic',e:w.e,s:w.s,img:w.img,fk:w.fk})))]}
+    return[...r.l.w.map(w=>({...w,id:w.id+'v',de:w.id,k:'mira'})),...(r.l.par?.length?r.l.par.map((p,i)=>({id:r.l.id+'-o'+i,k:'par',e:p[(P.i[r.l.id+'-o'+i]??0)%2],ops:p,img:'ear'})):u.slice(0,r.l.g0?6:4).map(w=>({id:w.id+'o',k:'pic',e:w.e,img:w.img,fk:w.fk})))]}
   const k=P.r[r.l.id]||0;return conT(r.l).flatMap((f,i)=>[{f,k:'past',id:f.id+'p',img:f.img},{f,k:(i+k)%2?'going':'will',id:f.id+'t',img:f.img},...puedeNeg(f)?[{f,k:(i+k)%2&&!/^(I|We)$/.test(f.S)?'preg':'neg',id:f.id+'n',img:f.img}]:[]])}
 const puedeNeg=f=>!/\b(some|any|too|still|already|really|all|always|also|everything|everybody|nothing|nobody|no|almost|only|quite|both)\b/i.test(f.S+' '+f.R);
 const IX=new Map(L.flatMap(l=>[...l.w,...l.f]).map(x=>[x.id,x])),find=id=>IX.get(id);
@@ -379,7 +383,7 @@ function escoge(r){const cabe=id=>{const d=deId(id);return d&&d.t===r.t&&d.l!==r
   const no=new Set(pal.map(x=>x.p.toLowerCase()));
   return[...pal,...[...mal,...am].filter(id=>!no.has(IX.get(id)?.e.toLowerCase())).slice(0,pal.length?1:2).map(id=>({id}))]}
 function arma(n){if(n.id){const d=deId(n.id),x=d&&base(d).find(y=>y.id===n.id);return x&&{...x,rv:1,vx:1,hecho:n.h,ent:n,lde:d.l.n}}
-  const it=IX.get(n.de),t=T.find(t=>t.w.toLowerCase()===n.p.toLowerCase()&&t.i);return{pal:n.p,id:'',e:n.p,s:t?t.s:it?.e.includes(' ')?`Sale en: ${it.e}`:it?.s||'',img:t?t.i:it?.img||'speaking_head',fk:t?fkey(t.id):it?.fk||'',rv:1,vx:1,hecho:n.h,ent:n}}
+  const it=IX.get(n.de),t=T.find(t=>t.w.toLowerCase()===n.p.toLowerCase()&&t.i);return{pal:n.p,id:'',e:n.p,c:t?ejem(t):it?.e.includes(' ')?it.e:it?.c,img:t?t.i:it?.img||'speaking_head',fk:t?fkey(t.id):it?.fk||'',rv:1,vx:1,hecho:n.h,ent:n}}
 function extras(r,b){const k='ingles-vuelven'+(U?':'+U.uid:'');if(k!==VK){VK=k;VU=get(k,{});VO={}}
   if(!VU[r.key]){if(b.every(paso))return[];VU[r.key]=escoge(r);const ks=Object.keys(VU);if(ks.length>40)delete VU[ks[0]];delete VO[r.key];put(VK,VU)}
   return VO[r.key]||=VU[r.key].map(arma).filter(Boolean)}
@@ -425,7 +429,7 @@ const RUTA=(()=>{const de=g=>L.filter(l=>grupo(l)===g),ps=L.filter(l=>l.c0==='Pa
   return[...new Set([...o,...ps,...con,...son,...L])]})();
 const sigue=()=>{const u=L.find(l=>l.id===(pos.last||'').split('-')[0]);return u&&done(u).st<3?u:RUTA.find(l=>done(l).st<3)||L[0]};
 const nCom=()=>L.filter(l=>done(l).st===3).length,nEje=()=>Object.values(P.i).filter(n=>n>=2).length;
-const tile=l=>{const d=done(l);return`<button class="tile" style="--f:${l.c}" data-a="go" data-v="${paso1(l)}">${pic(l.i,'',1,l.fk)}<b>${esc(l.n)}</b><small>${l.sp?esc(l.sp):d.st===3?'Completado':d.st?`${d.n} de ${d.m}`:'Sin empezar'}</small>${bar(d)}</button>`};
+const tile=l=>{const d=done(l);return`<button class="tile" style="--f:${l.c}" data-a="go" data-v="${paso1(l)}">${pic(l.i,'',1,l.fk)}<b>${esc(l.n)}</b><small>${d.st===3?'Completado':d.st?`${d.n} de ${d.m}`:'Sin empezar'}</small>${bar(d)}</button>`};
 const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.backgroundImage=`url(img/d${e.target.dataset.s}.webp)`;io.unobserve(e.target)}}),{rootMargin:'300px'});
 const vigila=()=>$.querySelectorAll('.im[data-s]').forEach(e=>io.observe(e));
@@ -436,16 +440,16 @@ const barra=a=>`<nav class="nav" aria-label="Apartados">${NAV.map(([k,n,d])=>`<b
 const pant=(a,h,html)=>{$.innerHTML=`<div class="pg"><h1>${h}</h1>${html}</div>${barra(a)}`;vigila()};
 
 function home(){const l=sigue(),d=done(l),ps=paso1(l).split('-')[1],hoy=P.d[dia()]||0,ra=racha(),rp=Math.min(14,toca().length)+Math.min(10,weak().length),n=nombre();
-  pant('',n?`¡Hola, ${esc(n)}!`:'OnEnglish',`<section class="card lec" style="--f:${l.c}"><button data-a="go" data-v="${paso1(l)}">${pic(l.i,'',0,l.fk)}<span class="tx"><small>${d.st?'Sigue con':'Tu próxima lección'}</small><b>${esc(l.n)}</b><small>${l.sp?esc(l.sp)+' · ':''}${d.st?`${d.n} de ${d.m} ejercicios`:`${d.m} ejercicios`}</small></span></button>${bar(d)}<button class="btn main" data-a="go" data-v="${paso1(l)}">${d.st?`Continuar: ${TAB[ps].toLowerCase()}`:'Empezar'}${IC.r}</button></section>
+  pant('',n?`¡Hola, ${esc(n)}!`:'OnEnglish',`<section class="card lec" style="--f:${l.c}"><button data-a="go" data-v="${paso1(l)}">${pic(l.i,'',0,l.fk)}<span class="tx"><small>${d.st?'Sigue con':'Tu próxima lección'}</small><b>${esc(l.n)}</b><small>${d.st?`${d.n} de ${d.m} ejercicios`:`${d.m} ejercicios`}</small></span></button>${bar(d)}<button class="btn main" data-a="go" data-v="${paso1(l)}">${d.st?`Continuar: ${TAB[ps].toLowerCase()}`:'Empezar'}${IC.r}</button></section>
   ${rp?`<section class="card"><h2>Repaso</h2><p>Lo que aprendiste vuelve justo antes de que se te olvide.</p><button class="btn main" data-a="go" data-v="repaso">Repasar ${rp} ${rp===1?'pendiente':'pendientes'}${IC.r}</button></section>`:''}
   <section class="card"><h2>Meta de hoy<span>${Math.min(hoy,META())} de ${META()}</span></h2><div class="gm"><i style="width:${Math.min(100,hoy/META()*100)}%"></i></div><p>${hoy>=META()?'¡Meta cumplida!':ra?`Llevas ${ra} ${ra===1?'día':'días'} de racha.${hoy?'':' Haz un ejercicio hoy para no perderla.'}`:'Haz un ejercicio y empieza tu racha.'}</p></section>
   ${conCuenta&&!U?`<section class="card"><h2>Guarda tu progreso</h2><p>Entra con Google y lo tendrás en cualquier teléfono.</p>${botonG()}</section>`:''}`)}
 
-function curso(){const n=nCom();pant('curso','Curso',`<p class="sub">${n} de ${L.length} temas completados</p><input id="q" type="search" placeholder="Buscar un tema: dog, perro…" aria-label="Buscar un tema" autocomplete="off" value="${esc(busca)}"><div id="lista"></div>`);
+function curso(){const n=nCom();pant('curso','Curso',`<p class="sub">${n} de ${L.length} temas completados</p><input id="q" type="search" placeholder="Busca en inglés: dog, house…" aria-label="Buscar un tema en inglés" autocomplete="off" value="${esc(busca)}"><div id="lista"></div>`);
   lista();document.getElementById('q').oninput=e=>{busca=e.target.value;lista()}}
 let gsel=get('ingles-grupo','Sustantivos');if(!GR.includes(gsel))gsel=GR[0];
 function lista(){const b=plano(busca.trim()),el=document.getElementById('lista');
-  if(b){const h=L.filter(l=>plano(l.n).includes(b)||l.sp&&plano(l.sp).includes(b)||l.g0&&l.w.some(w=>plano(w.e)===b||plano(w.s)===b)).sort((x,y)=>plano(y.n).startsWith(b)-plano(x.n).startsWith(b)).slice(0,60);el.innerHTML=h.length?`<div class="tiles" style="margin-top:16px">${h.map(tile).join('')}</div>`:'<p style="margin-top:16px">No hay un tema con esa palabra. Prueba con otra, en inglés o en español.</p>'}
+  if(b){const h=L.filter(l=>plano(l.n).includes(b)||l.g0&&l.w.some(w=>plano(w.e)===b)).sort((x,y)=>plano(y.n).startsWith(b)-plano(x.n).startsWith(b)).slice(0,60);el.innerHTML=h.length?`<div class="tiles" style="margin-top:16px">${h.map(tile).join('')}</div>`:'<p style="margin-top:16px">No hay un tema con esa palabra. Escríbela en inglés o búscala por las fotos.</p>'}
   else{const de=L.filter(l=>grupo(l)===gsel),con=de.filter(l=>l.g0),cs=cats.filter(c=>de.some(l=>l.c0===c)),n=de.filter(l=>done(l).st===3).length,
     caja=c=>{const k=cats.indexOf(c),a=L.filter(l=>l.c0===c),n=a.filter(l=>done(l).st===3).length,st=n===a.length?3:a.some(l=>done(l).st)?2:0,p=a.find(l=>l.fk)||a[0];return`<button class="tile" style="--f:${a[0].c}" data-a="go" data-v="cat-${k}">${pic(p.i,'',1,p.fk)}<b>${c}</b><small>${n} de ${a.length}</small>${bar({st})}</button>`};
     el.innerHTML=`<div class="gru" role="group" aria-label="Tipo de tema">${GR.map(g=>`<button data-a="grupo" data-v="${g}" aria-pressed="${g===gsel}">${g}</button>`).join('')}</div><p class="sub" style="margin:0 0 14px">${n} de ${de.length} completados</p>${con.length?`<div class="tiles dos">${con.map(tile).join('')}</div>`:''}${cs.length>1?`${con.length?'<h2 class="subt">Más temas</h2>':''}<div class="cats">${cs.map(caja).join('')}</div>`:cs.length?`${con.length?`<h2 class="subt">${gsel==='Verbos'?'Acciones':gsel==='Adjetivos'?'Cómo es o está':'Más'}</h2>`:''}<div class="tiles">${de.filter(l=>!l.g0).map(tile).join('')}</div>`:''}`}
@@ -454,13 +458,13 @@ function categoria(k){const c=cats[k],a=L.filter(l=>l.c0===c),n=a.filter(l=>done
   $.innerHTML=`<div class="top"><button data-a="go" data-v="curso" aria-label="Volver al curso">${IC.l}</button><h1>${c}</h1></div><div class="pg" style="padding-top:4px"><p class="sub" style="text-align:center">${n} de ${a.length} completados</p><div class="tiles">${a.map(tile).join('')}</div></div>${barra('curso')}`;vigila()}
 
 /* frase del día: la misma para todos según la fecha */
-const fraseDia=()=>{const c=L.filter(l=>l.fk&&l.f.length),h=[...dia()].reduce((s,x)=>(s*31+x.charCodeAt())>>>0,7),l=c[h%c.length];return{l,f:l.f[h%l.f.length]}};
+const fraseDia=()=>{const c=L.filter(l=>l.fk&&l.f[0]?.fk&&!l.tip),h=[...dia()].reduce((s,x)=>(s*31+x.charCodeAt())>>>0,7),l=c[h%c.length];return{l,f:l.f[0]}};
 // expresiones de todos los días: tres por día
-const DICHO=[['Piece of cake','Pan comido','The test was a piece of cake.'],['Break a leg','Mucha suerte','You go on stage now. Break a leg!'],['Better late than never','Más vale tarde que nunca','You came! Better late than never.'],['Practice makes perfect','La práctica hace al maestro','Read it again. Practice makes perfect.'],['Take your time','Tómate tu tiempo','Take your time. We are not late.'],['It is up to you','Tú decides','Pizza or chicken? It is up to you.'],['Never mind','No importa, olvídalo','Never mind, I found my keys.'],['I am on my way','Voy en camino','Wait for me. I am on my way.'],['Long time no see','Cuánto tiempo sin verte','Hi, Ana! Long time no see.'],['Keep going','Sigue así, no pares','You are doing great. Keep going!'],['So far, so good','Hasta ahora, todo bien','How is the new job? So far, so good.'],['Once in a while','De vez en cuando','I eat dessert once in a while.'],['Hang in there','Aguanta, no te rindas','It is hard, but hang in there.'],['Make yourself at home','Estás en tu casa','Come in and make yourself at home.'],['It rings a bell','Me suena','That name rings a bell.'],['Under the weather','Un poco enfermo','I feel under the weather today.'],['Step by step','Paso a paso','Learn it step by step.'],['No pain, no gain','Sin esfuerzo no hay premio','Run one more mile. No pain, no gain.'],['Sleep on it','Consúltalo con la almohada','Do not answer now. Sleep on it.'],['Call it a day','Dejarlo por hoy','I am tired. Let us call it a day.'],['You bet','Claro que sí','Can you help me? You bet!']];
-const dichos=()=>{const n=Math.floor(new Date(dia()+'T12:00')/864e5)*3;return`<section class="card"><h2>Expresiones de hoy</h2><p>Los nativos las usan todos los días. Tócalas para escucharlas.</p><div class="dic">${[0,1,2].map(i=>DICHO[(n+i)%DICHO.length]).map(([e,s,x])=>`<button data-a="di" data-v="${esc(e+'. '+x)}">${IC.spk}<span><b>${esc(e)}</b>${esc(s)}<small>${esc(x)}</small></span></button>`).join('')}</div></section>`};
+const DICHO=[['Piece of cake','very easy','The test was a piece of cake.'],['Break a leg','good luck','You go on stage now. Break a leg!'],['Better late than never','it is late, but it is good','You came! Better late than never.'],['Practice makes perfect','do it many times and you will be good','Read it again. Practice makes perfect.'],['Take your time','go slow, we can wait','Take your time. We are not late.'],['It is up to you','you choose','Pizza or chicken? It is up to you.'],['Never mind','forget it, it is not important','Never mind, I found my keys.'],['I am on my way','I am coming now','Wait for me. I am on my way.'],['Long time no see','I see you again after a long time','Hi, Ana! Long time no see.'],['Keep going','do not stop','You are doing great. Keep going!'],['So far, so good','all is good until now','How is the new job? So far, so good.'],['Once in a while','sometimes, not every day','I eat dessert once in a while.'],['Hang in there','be strong, do not stop','It is hard, but hang in there.'],['Make yourself at home','my house is your house','Come in and make yourself at home.'],['It rings a bell','I think I know it','That name rings a bell.'],['Under the weather','a little sick','I feel under the weather today.'],['Step by step','slowly, one thing and then another','Learn it step by step.'],['No pain, no gain','work hard and you will win','Run one more mile. No pain, no gain.'],['Sleep on it','think about it and answer tomorrow','Do not answer now. Sleep on it.'],['Call it a day','stop working for today','I am tired. Let us call it a day.'],['You bet','yes, of course','Can you help me? You bet!']];
+const dichos=()=>{const n=Math.floor(new Date(dia()+'T12:00')/864e5)*3;return`<section class="card"><h2>Expresiones de hoy</h2><p>Los nativos las usan todos los días. Debajo dice en inglés lo que significan.</p><div class="dic">${[0,1,2].map(i=>DICHO[(n+i)%DICHO.length]).map(([e,s,x])=>`<button data-a="di" data-v="${esc(e+'. '+x)}">${IC.spk}<span><b>${esc(e)}</b>${esc(s)}<small>${esc(x)}</small></span></button>`).join('')}</div></section>`};
 let gente=null,genteT=0;
 async function comunidad(){const{l,f}=fraseDia();
-  pant('inspiracion','Inspiración',`<section class="card fd" style="--f:${l.c}">${pic(l.i,'',0,l.fk)}<h2>Frase del día</h2><p class="fr">${esc(f.e)}</p><p>${esc(f.s)}</p><div class="two"><button class="btn" data-a="di" data-v="${esc(f.e)}">${IC.spk}Escuchar</button><button class="btn main" data-a="go" data-v="${paso1(l)}">Ir al tema${IC.r}</button></div></section>
+  pant('inspiracion','Inspiración',`<section class="card fd" style="--f:${l.c}">${pic(f.img,'',0,f.fk)}<h2>Frase del día</h2><p class="fr">${esc(f.e)}</p><div class="two"><button class="btn" data-a="di" data-v="${esc(f.e)}">${IC.spk}Escuchar</button><button class="btn main" data-a="go" data-v="${paso1(l)}">Ir al tema${IC.r}</button></div></section>
   ${dichos()}${conCuenta?`<section class="card"><h2>Cómo va cada quien</h2><div id="gente">${textoGente()}</div></section>`:''}`);
   if(U&&P.o?.c&&Date.now()-genteT>30000){genteT=Date.now();try{await publicar();gente=await Cu.leer('onenglish_comunidad')||{}}catch(e){gente=/permission|denied/i.test(e?.message||'')?'cerrada':'error'}const g=document.getElementById('gente');if(g)g.innerHTML=textoGente()}}
 const hace=t=>{const m=Math.max(0,(Date.now()-t)/6e4|0);return m<2?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${m/60|0} h`:`hace ${m/1440|0} ${m<2880?'día':'días'}`};
@@ -485,13 +489,18 @@ function perfil(){const n=P.o?.n||U?.name||'';
   ${conFotos?`<section class="card"><h2>Versión<span>${VERSION}</span></h2><button class="btn" data-a="buscaV">Buscar actualización</button></section>`:''}
   <details class="card guarda"><summary>Pasar mi progreso con un código</summary><p>Copia tu código aquí, ábrelo en el otro lugar, pégalo en el cuadro y toca «Cargar».</p><button class="btn" data-a="saca">Copiar mi código</button><textarea id="cod" aria-label="Código de progreso" placeholder="Pega tu código aquí"></textarea><button class="btn main" data-a="mete">Cargar código</button></details>
   ${U?'<button class="btn" style="width:100%;color:light-dark(#b3261e,#ff9b93)" data-a="salir">Cerrar sesión</button>':''}
-  <p class="cred">Frases de <a href="https://tatoeba.org">Tatoeba</a> (licencia CC BY 2.0 FR, algunas adaptadas). ${conFotos?'<a href="fotos.html">Fotos de Wikimedia Commons, con autor y licencia</a>. ':''}${conVoz?'Voces Kokoro (Apache 2.0) y Matcha con LJSpeech (dominio público). ':''}Dibujos Fluent Emoji de Microsoft (MIT). Evaluador SoundSwallower (MIT) con el diccionario CMU.</p>`);
+  <p class="cred">Algunas frases de <a href="https://tatoeba.org">Tatoeba</a> (licencia CC BY 2.0 FR, algunas adaptadas). ${conFotos?'<a href="fotos.html">Fotos de Wikimedia Commons, con autor y licencia</a>. ':''}${conVoz?'Voces Kokoro (Apache 2.0) y Matcha con LJSpeech (dominio público). ':''}Dibujos Fluent Emoji de Microsoft (MIT). Evaluador SoundSwallower (MIT) con el diccionario CMU.</p>`);
   document.getElementById('nom').onchange=e=>{ajuste({n:e.target.value.trim().slice(0,30)});perfil()}}
 const PANT={'':home,curso,inspiracion:comunidad,racha:verRacha,perfil};
 
 function head(r){return`<div class="top"><button data-a="go" data-v="${r.l.c0?cats.includes(r.l.c0)&&!/^(Verbos|Adjetivos)$/.test(grupo(r.l))?`cat-${cats.indexOf(r.l.c0)}`:'curso':''}" aria-label="Volver">${IC.l}</button><h1>${esc(r.l.n)}${r.l.sp?` <span style="font-weight:400;color:var(--dim)">${esc(r.l.sp)}</span>`:''}</h1></div>${r.t==='repaso'?'':`<nav class="tabs">${tabsDe(r.l).map(k=>[k,TAB[k]]).map(([k,n])=>`<button data-a="go" data-v="${r.l.id}-${k}" aria-current="${k===r.t}">${n}${bar(done(r.l,k))}</button>`).join('')}</nav>`}`}
 const segs=(it,i)=>`<div class="seg">${it.map((x,j)=>{const n=nivel(x);return`<i class="${n>=0?'s'+n:''}${j===i?' now':''}"></i>`}).join('')}</div>`;
 const words=(e,g)=>`<div class="say">${e.split(' ').map((w,i)=>`<button class="w ${g?'s'+g[i].n:''}" data-a="word" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
+// una frase corta en inglés que explica la palabra; cada palabra se puede tocar
+const mismo=(w,e)=>{const a=w.toLowerCase().replace(/[^a-z']/g,''),b=e.toLowerCase().split(' ');return b.some(q=>a===q||a===q+'s'||a===q+'es'||a+'s'===q||q.length>3&&a.startsWith(q))};
+const contexto=x=>x.c?`<div class="cx"><button data-a="di" data-v="${esc(x.c)}" aria-label="Escuchar la frase">${IC.spk}</button><p>${x.c.split(' ').map(w=>`<button data-a="word" data-v="${esc(w.replace(/[^\w']/g,''))}" class="${mismo(w,x.e)?'es':''}">${esc(w)}</button>`).join(' ')}</p></div>`:'';
+// al tocar una palabra, además de sonar, aparece su dibujo o su foto
+function muestra(w){document.querySelector('.glo')?.remove();const g=GL[w.toLowerCase().replace(/[^a-z']/g,'')],st=$.querySelector('.stage');if(!g||!st)return;const fk=fkey(g[1]),ya=st.querySelector('.ft')?.dataset.k;if(fk&&ya&&FO[ya]&&FO[fk][0]===FO[ya][0])return;const d=document.createElement('div');d.className='glo';d.innerHTML=pic(g[0],'',fk?1:0,fk)+`<b>${esc(w)}</b>`;st.append(d);vigila()}
 let vistos=0;const NAME=['No reconocida','Falta práctica','Bien','Excelente'];
 
 function render(){quiet();stopMic(true);const r=route();if(!r){rev=null;G=null;const h=location.hash.slice(1),c=h.match(/^cat-(\d+)$/);return c&&cats[c[1]]?categoria(+c[1]):(PANT[h]||home)()}
@@ -506,8 +515,8 @@ let soloAm=false;// al final se pueden repetir solo las amarillas
 const move=(d)=>{const r=route(),it=items(r),i=pos[r.key]||0;if(d>0&&!paso(it[i]))return;let n=i+d;if(d<0)soloAm=false;if(soloAm){n=it.findIndex((x,k)=>k>i&&nivel(x)===2);if(n<0){n=it.length;soloAm=false}}pos[r.key]=Math.max(0,Math.min(it.length,n));G=null;Q=null;acum=null;render();scrollTo(0,0);const q=items(r)[pos[r.key]];if(q&&r.t!=='tiempos'&&r.t!=='repaso')say(q.e,.9)};
 
 function speak(r,it,i){const x=it[i],one=!x.e.includes(' ');if(!sinMic&&!oidoP)setTimeout(()=>oido().catch(()=>{}),500);
-  $.innerHTML=`${head(r)}<section class="stage">${pic(x.img,x.s,0,x.fk)}${fcred(x.fk)}</section>
-  <section class="words" id="ws"><div>${words(x.e,G?.w)}<p>${esc(x.s)}${x.h?` · suena «${esc(x.h)}»`:''}</p>
+  $.innerHTML=`${head(r)}<section class="stage">${pic(x.img,x.e,0,x.fk)}${fcred(x.fk)}</section>
+  <section class="words" id="ws"><div>${words(x.e,G?.w)}${x.c?contexto(x):x.h?'':'<p>Toca una palabra para ver su dibujo.</p>'}${x.h?`<p>Suena «${esc(x.h)}»</p>`:''}
   <div class="hear"><button class="btn" data-a="hear">${IC.spk}Escuchar</button><button class="btn" data-a="slow">Más lento</button></div></div></section>
   <section class="pan">${r.l.tip&&!G?`<p class="tip">${esc(r.l.tip)}</p>`:''}${guia(it,i,`Di la ${one?'palabra':'frase'}`)}
   ${G?result():input(i,paso(x),one)}</section>`;}
@@ -598,10 +607,10 @@ const full=q=>q.k==='preg'?`${cap(forma(q.f,'preg'))} yesterday?`:`${T0(q)}, ${l
 // cómo lo dice la gente al hablar
 const corto=q=>{const f=q.f;if(!/^(I|You|He|She|It|We|They)$/.test(f.S))return'';if(q.k==='will')return`${f.S}'ll ${f.B} ${f.R}`;if(q.k==='going')return`${f.S}${f.S==='I'?"'m":f.be==='is'?"'s":"'re"} going to ${f.B} ${f.R}`;return''};
 const loud=(q,s)=>q.k==='past'&&q.f&&q.f.P==='read'?s.replace(/\bread\b/,'red'):s;
-function tense(r,it,i){const q=it[i],f=q.f;if(!Q||Q.id!==q.id||Q.k!==q.k)setup(q);const ok=Q.st==='ok',es=!f.E||q.k==='neg'||q.k==='preg'?'':`${q.k==='past'?'Ayer':'Mañana'}, ${f.E[{past:1,will:2,going:3}[q.k]].replace(/^./,c=>c.toLowerCase())}.`;
+function tense(r,it,i){const q=it[i],f=q.f;if(!Q||Q.id!==q.id||Q.k!==q.k)setup(q);const ok=Q.st==='ok',es='';
   const other=q.k==='will'?'going':'will';
-  $.innerHTML=`${head(r)}<section class="stage chica">${pic(f.img,f.s,0,f.fk)}${fcred(f.fk)}<button class="oyef" data-a="hear" aria-label="Escuchar la frase">${IC.spk}</button></section>
-  <section class="words"><div>${words(f.e)}<p>${esc(f.s)}</p><div class="hear"><button class="btn" data-a="hear">${IC.spk}Escuchar</button><button class="btn" data-a="slow">Más lento</button></div></div></section>
+  $.innerHTML=`${head(r)}<section class="stage chica">${pic(f.img,f.e,0,f.fk)}${fcred(f.fk)}<button class="oyef" data-a="hear" aria-label="Escuchar la frase">${IC.spk}</button></section>
+  <section class="words"><div>${words(f.e)}<div class="hear"><button class="btn" data-a="hear">${IC.spk}Escuchar</button><button class="btn" data-a="slow">Más lento</button></div></div></section>
   <section class="pan">${guia(it,i,{past:'Pasado',neg:'Pasado, negativo',preg:'Pasado, pregunta'}[q.k]||'Futuro')}
   <p class="conv">${q.k==='neg'?`Di que no pasó: <em>Yesterday,</em> …`:q.k==='preg'?`Hazla pregunta: … <em>yesterday?</em>`:`Conviértela: <em>${T0(q)},</em> …`}${fut(q)?`<small>Esta vez con <b>${q.k==='will'?'will':'going to'}</b></small>`:''}</p>
   <div class="box ${ok?'ok':''}">${Q.pick.length?Q.pick.map((p,j)=>`<button class="wd ${Q.st?(Q.pool[p]===Q.a[j]?'s3':'s0'):''}" data-a="unpick" data-v="${j}" ${ok?'data-w="1"':''}>${Q.pool[p]}</button>`).join(''):'Tu frase aparecerá aquí'}</div>
@@ -613,31 +622,31 @@ function tense(r,it,i){const q=it[i],f=q.f;if(!Q||Q.id!==q.id||Q.k!==q.k)setup(q
   <div class="two" style="margin-top:4px;grid-template-columns:${Q.tries>1?'1fr 1fr':'1fr'}"><button class="lnk" data-a="hint">Ver una pista</button>${Q.tries>1?'<button class="lnk" data-a="show">Ver la respuesta</button>':''}</div>`}</section>`}
 /* ───────── ver: la imagen, la palabra y su sonido ───────── */
 function mirar(r,it,i){const x=it[i];
-  $.innerHTML=`${head(r)}<section class="stage grande">${pic(x.img,x.s,0,x.fk)}${fcred(x.fk)}</section>
-  <section class="words mira"><div><b class="pal">${esc(x.e)}</b><p>${esc(x.s)}${x.h?` · suena «${esc(x.h)}»`:''}</p><div class="hear"><button class="btn" data-a="hear">${IC.spk}Escuchar</button><button class="btn" data-a="slow">Más lento</button></div></div></section>
+  $.innerHTML=`${head(r)}<section class="stage grande">${pic(x.img,x.e,0,x.fk)}${fcred(x.fk)}</section>
+  <section class="words mira"><div><b class="pal">${esc(x.e)}</b>${x.h?`<p style="margin-top:4px">Suena «${esc(x.h)}»</p>`:''}${contexto(x)}<div class="hear"><button class="btn" data-a="hear">${IC.spk}Escuchar</button><button class="btn" data-a="slow">Más lento</button></div></div></section>
   <section class="pan">${guia(it,i,'Mira y escucha')}
   <button class="btn main" style="width:100%;margin-top:12px" data-a="vista">Siguiente${IC.r}</button>${r.l.tip&&i===0?`<p class="tip" style="margin:16px 0 0">${esc(r.l.tip)}</p>`:''}</section>`}
 /* ───────── oído ───────── */
 // cada opción se compara con las de su misma clase: fotos con fotos, dibujos con dibujos, números con números
 const igual=(a,b)=>a.fk&&b.fk?FO[a.fk][0]===FO[b.fk][0]:a.img===b.img;
 const clase=o=>FIG.test(o.img)?o.img[0]:o.img.startsWith('bike')&&!o.fk?'b':o.fk?'f':'d';
-const PARES='run leg|bill dollar money pay|see look|man nose face|happy smile laugh|gift give christmas|hand finger arm|eyes face|mouth tongue tooth|sleep bed tired|old car new taxi|big elephant|red apple|white horse|black cat|slow turtle|small insect|young plant|write homework|driver drive|town street city|wash hand|building company tall|hen rooster chicken|airplane plane airport|cat kitten|dog puppy|mouse rat|storm lightning|sea ocean beach lake wave river|sunrise sunset sun|cup coffee tea|glass water milk|store supermarket|phone telephone|bag purse|house home|tv television|boat ship|plant flower rose tree leaf|city building|lock key|gift present|coat jacket|bed bedroom|bathroom bathtub shower|car taxi traffic|doctor nurse hospital|crocodile lizard|money dollar coin|meat bacon dinner lunch|soda juice|fork spoon knife plate|sky moon star cloud|window door|forest tree|dessert cake pie|grass garden|bird parrot|snow mountain|street road|boots shoes|kitchen cook|fish goldfish'.split('|').map(x=>x.split(' '));
+const PARES='need drink water glass|family elephant big mother|want dog|axe wood heavy|office secretary computer work|meeting team|writer write homework|learn student study computer|strong gorilla|purse bag|swimming swim|tired lion|live bird hungry|young sheep|wear man hat|laugh man grandfather|look man|ladder window|zoo giraffe|holiday beach sea|race bicycle ride|sport run|eat bird fish|give bird hand|green leaf|white yellow flower|sleep cat|rich coin gold money|heart lock love|buy store restaurant|sell store market|cut knife|like hand finger|listen guitar play|wait subway station man|video camera|weather storm sky cloud|number street|win cup|clock time watch|teach blackboard class|bored woman tired|walk woman street|run leg|bill dollar money pay|see look|man nose face|happy smile laugh|gift give christmas|hand finger arm|eyes face|mouth tongue tooth|sleep bed tired|old car new taxi|big elephant|red apple|white horse|black cat|slow turtle|small insect|young plant|write homework|driver drive|town street city|wash hand|building company tall|hen rooster chicken|airplane plane airport|cat kitten|dog puppy|mouse rat|storm lightning|sea ocean beach lake wave river|sunrise sunset sun|cup coffee tea|glass water milk|store supermarket|phone telephone|bag purse|house home|tv television|boat ship|plant flower rose tree leaf|city building|lock key|gift present|coat jacket|bed bedroom|bathroom bathtub shower|car taxi traffic|doctor nurse hospital|crocodile lizard|money dollar coin|meat bacon dinner lunch|soda juice|fork spoon knife plate|sky moon star cloud|window door|forest tree|dessert cake pie|grass garden|bird parrot|snow mountain|street road|boots shoes|kitchen cook|fish goldfish'.split('|').map(x=>x.split(' '));
 // palabras que suenan casi igual que las de la frase: hay que oír bien para elegir
 const trampas=a=>{const o=[],n=a.length<4?2:3,ya=new Set(a.map(w=>w.toLowerCase()));for(const w of shuf([...new Set(a)]).sort((x,y)=>(y.length>2)-(x.length>2))){if(o.length>=n)break;const c=(PR[w.toLowerCase()]||[]).filter(x=>!ya.has(x))[0];if(c&&w!=='I'){o.push(c);ya.add(c)}}return o};
 function oreja(r,it,i){const x=it[i];if(!Q||Q.id!==x.id){Q={r:r.key,id:x.id,k:x.k,mal:[],st:'',tries:0};
-    if(x.k==='pic'){const cl=x.img.startsWith('bike')?'b':clase(x),vale=o=>cl==='d'?!'nthpb'.includes(clase(o)):cl==='b'?o.img.startsWith('bike'):clase(o)===cl,tema=l=>({e:l.n.toLowerCase(),s:l.sp,img:l.i,fk:l.fk});
-      const po=[...r.l.w.filter(w=>w.e!==x.e),...shuf(L.filter(l=>l.c0===r.l.c0&&!l.tip&&l.sp)).map(tema),...shuf(L.filter(l=>!l.tip&&l.sp)).slice(0,60).map(tema),...(cl==='b'?shuf([...L.find(l=>l.id==='bici').w]):[]),...(cl.length&&'nthp'.includes(cl)?shuf(L.filter(l=>l.g0).flatMap(l=>l.w)):[])].filter(vale);
+    if(x.k==='pic'){const cl=x.img.startsWith('bike')?'b':clase(x),vale=o=>cl==='d'?!'nthpb'.includes(clase(o)):cl==='b'?o.img.startsWith('bike'):clase(o)===cl,tema=l=>({e:l.n.toLowerCase(),img:l.i,fk:l.fk});
+      const po=[...r.l.w.filter(w=>w.e!==x.e),...shuf(L.filter(l=>l.c0===r.l.c0&&TX[l.id]&&!l.tip)).map(tema),...shuf(L.filter(l=>!l.tip&&TX[l.id])).slice(0,60).map(tema),...(cl==='b'?shuf([...L.find(l=>l.id==='bici').w]):[]),...(cl.length&&'nthp'.includes(cl)?shuf(L.filter(l=>l.g0).flatMap(l=>l.w)):[])].filter(vale);
       // no poner juntas dos cosas que en la foto podrían confundirse
       const parecido=(a,b)=>a===b||PARES.some(p=>p.includes(a)&&p.includes(b)),ops=[x];
-      for(const ex of[1,0])for(const o of po){if(ops.length>3)break;if(ops.some(p=>p.e===o.e||p.s===o.s||(cl==='d'||cl==='b'?p.img===o.img:igual(p,o))||ex&&parecido(p.e.toLowerCase(),o.e.toLowerCase())))continue;ops.push(o)}
+      for(const ex of[1,0])for(const o of po){if(ops.length>3)break;if(ops.some(p=>p.e===o.e||(cl==='d'||cl==='b'?p.img===o.img:igual(p,o))||ex&&parecido(p.e.toLowerCase(),o.e.toLowerCase())))continue;ops.push(o)}
       Q.ops=shuf(ops.map(o=>({...o,fk:cl==='f'?o.fk:''})))}
     else if(x.k==='par')Q.ops=x.ops;else{const a=tok(x.e);Q.a=a;Q.pool=shuf([...a,...trampas(a)]);if(a.length>2&&Q.pool.join()===a.join())Q.pool.reverse();Q.pick=[]}}
   const ok=Q.st==='ok',ord=x.k==='ord';
-  $.innerHTML=`${head(r)}${ord?`<section class="stage chica">${pic(x.img,x.s,0,x.fk)}${fcred(x.fk)}<button class="oyef" data-a="oir" aria-label="Escuchar la frase">${IC.spk}</button></section><section class="words"><div><p style="font-size:20px;color:#fff;margin:0">${ok?esc(x.e):esc(x.s)}</p><div class="hear"><button class="btn" data-a="oir">${IC.spk}Escuchar</button><button class="btn" data-a="oirl">Más lento</button></div></div></section>`:`<section class="stage"><div class="oye"><button class="rec" data-a="oir" aria-label="Escuchar">${IC.spk}</button><p>${ok?`${esc(x.e)}${x.s?`: ${esc(x.s)}`:''}`:ord?'Escucha y arma la frase':x.k==='par'?'¿Cuál de las dos oyes?':'Escucha y toca la imagen'}</p></div></section>`}
+  $.innerHTML=`${head(r)}${ord?`<section class="stage chica">${pic(x.img,ok?x.e:'',0,x.fk)}${fcred(x.fk)}<button class="oyef" data-a="oir" aria-label="Escuchar la frase">${IC.spk}</button></section><section class="words"><div><p style="font-size:20px;color:#fff;margin:0">${ok?esc(x.e):'Mira la imagen, escucha y arma la frase'}</p><div class="hear"><button class="btn" data-a="oir">${IC.spk}Escuchar</button><button class="btn" data-a="oirl">Más lento</button></div></div></section>`:`<section class="stage"><div class="oye"><button class="rec" data-a="oir" aria-label="Escuchar">${IC.spk}</button><p>${ok?`${esc(x.e)}`:ord?'Escucha y arma la frase':x.k==='par'?'¿Cuál de las dos oyes?':'Escucha y toca la imagen'}</p></div></section>`}
   <section class="pan">${r.l.tip?`<p class="tip">${esc(r.l.tip)}</p>`:''}${guia(it,i,ord?'Arma la frase':'¿Cuál es?')}
   ${ord?`<div class="box ${ok?'ok':''}">${Q.pick.length?Q.pick.map((p,j)=>`<button class="wd ${Q.st?(Q.pool[p]===Q.a[j]?'s3':'s0'):''}" data-a="unpick" data-v="${j}" ${ok?'data-w="1"':''}>${esc(Q.pool[p])}</button>`).join(''):'Tu frase aparecerá aquí'}</div>${ok?'':`<div class="pool">${Q.pool.map((w,j)=>`<button class="wd" data-a="pick" data-v="${j}" data-mudo="1" ${Q.pick.includes(j)?'disabled':''}>${esc(w)}</button>`).join('')}</div>`}`
    :`<div class="ops">${Q.ops.map((o,j)=>`<button class="op ${ok&&(x.k==='par'?o===x.e:o.e===x.e)?'bien':Q.mal.includes(j)?'mal':''}" data-a="elige" data-v="${j}" ${ok||Q.mal.includes(j)?'disabled':''} aria-label="Opción ${j+1}">${x.k==='par'?esc(o):pic(o.img,'',o.fk?1:0,o.fk)}</button>`).join('')}</div>`}
-  <div role="status">${ok?`<div class="note"><b>${Q.shown?'Esta es la respuesta':'¡Eso es!'}</b><p>${esc(x.e)}${x.s?` = ${esc(x.s)}`:''}</p></div>`:Q.st==='bad'?`<div class="note"><b>Todavía no</b><p>${ord?Q.pick.length<Q.a.length?'Falta alguna palabra. Escúchala otra vez.':'Lo verde va bien. Escúchala otra vez: hay palabras que suenan parecido.':'Escúchala otra vez y prueba con otra.'}</p></div>`:''}</div>
+  <div role="status">${ok?`<div class="note"><b>${Q.shown?'Esta es la respuesta':'¡Eso es!'}</b><p>${esc(x.e)}</p></div>`:Q.st==='bad'?`<div class="note"><b>Todavía no</b><p>${ord?Q.pick.length<Q.a.length?'Falta alguna palabra. Escúchala otra vez.':'Lo verde va bien. Escúchala otra vez: hay palabras que suenan parecido.':'Escúchala otra vez y prueba con otra.'}</p></div>`:''}</div>
   ${ok?`${quedo(x)}<div class="two">${paso(x)?`<button class="btn" data-a="retry">${IC.un}Repetir</button><button class="btn main" data-a="next">Siguiente${IC.r}</button>`:`<button class="btn" data-a="oir">${IC.spk}Escuchar</button><button class="btn main" data-a="retry">Ahora hazla tú</button>`}</div>`:`<div class="${ord?'act':''}" ${ord?'':'style="margin-top:16px"'}>${ord?`<button class="btn main" data-a="checko" ${Q.pick.length?'':'disabled'}>Comprobar</button><button class="btn" data-a="clear" aria-label="Borrar y empezar de nuevo">${IC.un}</button>`:''}</div>${ord?Q.tries>1?'<div class="two" style="margin-top:4px;grid-template-columns:1fr"><button class="lnk" data-a="vero">Ver la respuesta</button></div>':'':'<button class="btn" style="width:100%" data-a="oirl">Más lento</button>'}`}</section>`}
 function check(){const r=route(),q=items(r)[pos[r.key]||0],m=Q.pick.map(p=>Q.pool[p]),s=m.join(' ');
   if(s===Q.a.join(' ')){Q.st='ok';anota(q,Q.shown?1:Q.tries?2:3);save();render();say(loud(q,full(q).replace(/\.$/,'')));return}
@@ -656,7 +665,7 @@ function end(r,it){const ok=it.filter(paso).length,ks=r.t==='repaso'?[]:tabsDe(r
 
 /* ───────── toques ───────── */
 const A={amarillas(){const r=route(),n=items(r).findIndex(x=>nivel(x)===2);if(n<0)return;soloAm=true;pos[r.key]=n;G=Q=acum=null;render();scrollTo(0,0)},go(v){soloAm=false;G=null;Q=null;acum=null;if(route()?.t!==undefined||v){const n=v==='repaso';if(n){rev=null;pos.repaso=0}const it=v&&!n&&pos[v];if(it){const l=L.find(x=>x.id===v.split('-')[0]),len=items({l,t:v.split('-')[1],key:v}).length;if(it>=len)pos[v]=0}}goTo(v);scrollTo(0,0);if(/-(ver|hablar|armar)$/.test(v)){const l=L.find(x=>x.id===v.split('-')[0]),q=items({l,t:v.split('-')[1],key:v})[pos[v]||0];if(q)setTimeout(()=>say(q.e,.9),60)}},
-  word(v){say(v,1)},
+  word(v){say(v,1);muestra(v)},
   hear(){const x=cur();say(x.e||x.f.e,.92,hi)},slow(){const x=cur();say(x.e||x.f.e,.6,hi)},
   full(){const x=cur();say(loud(x,full(x)))},vista(){const x=cur();rec(x.id,3);save();move(1)},oir(){say(cur().e,.9)},oirl(){say(cur().e,.6)},
   elige(v){const x=cur(),o=Q.ops[+v],bien=x.k==='par'?o===x.e:o.e===x.e;if(bien){Q.st='ok';anota(x,Q.tries?2:3);save()}else{mal(x);Q.tries++;Q.st='bad';Q.mal.push(+v)}const s=Q.st;render();if(s==='bad')say(x.e,.75)},
