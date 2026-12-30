@@ -19,7 +19,7 @@ export async function crearOido(modulo,base){
   let T=null;
   // palabras: [{w,p:[pronunciaciones]}]
   const preparar=ws=>{T=ws.map(x=>{const m=new Map((x.contra||[]).filter(c=>!x.p.includes(c.p)).map(c=>[c.p,{t:c.t,s:false}]));x.p.forEach(p=>variantes(p).forEach((v,q)=>{if(!x.p.includes(q)&&!m.has(q))m.set(q,v)}));return{...x,m,f:FUN.has(x.w)}});add(F,T.flatMap(x=>[...x.p,...x.m.keys()]));
-    F.set_grammar(g(T.map(x=>`( ${[...x.p.map(p=>'/1/ '+nm(p)),...[...x.m.keys()].map(p=>'/0.0001/ '+nm(p))].join(' | ')} )`).join(' ')))};
+    F.set_grammar(g(T.map(x=>`( ${[...x.p.map(p=>'/1/ '+nm(p)),...[...x.m.keys()].map(p=>'/0.000001/ '+nm(p))].join(' | ')} )`).join(' ')))};
   const una=(d,a)=>{d.start();d.process_audio(a,false,true);d.stop();try{return d.get_alignment().w||[]}catch{return[]}};
   // en vivo: cuántas palabras lleva
   let vivo=false;const empezar=()=>{if(vivo)try{F.stop()}catch{}F.start();vivo=true};

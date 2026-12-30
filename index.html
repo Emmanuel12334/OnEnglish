@@ -94,6 +94,7 @@ h1,h2,p{margin:0}svg{display:block}.ic{width:22px;height:22px;fill:none;stroke:c
 #nom{height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;width:100%}.goo{background:#fff!important;color:#1f1f1f;box-shadow:inset 0 0 0 1px #c6cad2;width:100%}.er:empty{display:none}.er{color:light-dark(#b3261e,#ff9b93)!important}
 .dic{display:grid;gap:8px}.dic button{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;text-align:left;background:var(--line);border-radius:14px;padding:11px 13px;font-size:15px}.dic b,.dic small{display:block}.dic b{font-size:18px}.dic small{color:var(--dim);font-size:14px}
 details.card{display:block;border:0;margin-top:0;padding:8px 16px}details.card>*+*{margin-top:10px}details.card .btn{width:100%}details.card .btn:not(.main){background:var(--line)}
+.cual{display:grid;gap:6px;margin-top:14px;font-size:14px;color:var(--dim)}.cual select{height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
 /* oído */
 .ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.op{border-radius:18px;background:var(--soft);border:3px solid transparent;padding:10px;min-height:64px;font-size:20px;font-weight:600}.op .pic{height:92px}.op.bien{border-color:light-dark(#22b04f,#4fce74)}.op.mal{border-color:light-dark(#ef6262,#ff8f8f);opacity:.6}
 .oye{display:grid;justify-items:center;gap:12px;padding:26px 16px}.oye .rec{background:#17151c;color:#fff}.oye p{color:#17151c;font-weight:500;text-align:center}
@@ -251,7 +252,7 @@ const weak=()=>Object.entries(P.w).filter(([k,v])=>v[0]<2&&!CHICAS.has(k.toLower
 
 /* ───────── cuenta de Google: cada quien con su propio progreso ───────── */
 let U=null,Cu=null,nube='';const conCuenta=false;// se enciende con CUENTA en mod.py
-const VERSION='2.0';
+const VERSION='2.1';
 const META=()=>P.o?.m||10,nombre=()=>(P.o?.n||U?.name||'').split(' ')[0];
 const ajuste=o=>{P.o={...P.o,...o,a:Date.now()};save()};
 const textoNube=()=>({ok:'Progreso guardado en tu cuenta.',va:'Guardando…',no:'Sin conexión. Se guardará al volver.'})[nube]||'Conectando…';
@@ -272,10 +273,25 @@ async function cambio(u){if((u?.uid||'')===(U?.uid||''))return;
 const render0=()=>{if(!route())render()};
 
 /* ───────── voz que lee ───────── */
+// En la página propia suena una voz ya grabada (igual en todos los teléfonos y también con el iPhone en silencio).
+// Si falta una grabación, lee la voz del teléfono.
+const conVoz=conFotos;let au=null,suelto=false;const listos=new Map();
+const clave=t=>{t=t.toLowerCase().replace(/[^a-z0-9' ]/g,'').trim();let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0').slice(0,2)};
+const pide=t=>{const k=clave(t);if(!listos.has(k)){listos.set(k,fetch(`audio/${k.slice(0,2)}/${k.slice(2)}.mp3`).then(r=>r.ok?r.blob():null).then(b=>b?URL.createObjectURL(b):null).catch(()=>{listos.delete(k);return null}));if(listos.size>80){const v=listos.keys().next().value;listos.get(v).then(u=>u&&URL.revokeObjectURL(u));listos.delete(v)}}return listos.get(k)};
+const sesion=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
+// el iPhone solo deja sonar solo a un reproductor que ya se tocó una vez
+if(conVoz){au=new Audio();au.preservesPitch=true;const abre=()=>{if(suelto)return;suelto=true;if(au.src)return;au.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';au.play().catch(()=>{suelto=false})};addEventListener('pointerup',abre,true);addEventListener('click',abre,true)}
+function say(text,rate=.92,onW){if(!conVoz)return sayTel(text,rate,onW);const my=++sid;clearHi();try{speechSynthesis.cancel()}catch{}sesion('playback');
+  const tel=()=>{if(my===sid)sayTel(text,rate,onW)};let ya=false;const lento=setTimeout(()=>{if(!ya){ya=true;tel()}},5000);
+  pide(text).then(u=>{clearTimeout(lento);if(my!==sid||ya)return;ya=true;if(!u)return tel();suena(u,rate>=.88?1:Math.max(.62,rate/.95),my,onW&&text).catch(e=>{if(my!==sid||e?.name==='AbortError')return;if(e?.name==='NotAllowedError')status('Toca el altavoz para escuchar.');else tel()})})}
+function suena(u,vel,my,txt){au.pause();au.src=u;au.defaultPlaybackRate=au.playbackRate=vel;au.volume=1;
+  if(txt){const p=txt.split(' ').map(w=>w.replace(/[^a-z]/gi,'').length+2),s=p.reduce((a,b)=>a+b,0);let l=-1;const paso=()=>{if(my!==sid)return;if(au.ended)return clearHi();const d=(au.duration||2)-.25;let t=Math.max(0,au.currentTime-.1)/d*s,i=0;while(i<p.length-1&&t>p[i])t-=p[i++];if(i!==l&&au.currentTime>.05)hi(l=i);requestAnimationFrame(paso)};au.onplaying=()=>{au.onplaying=null;paso()}}else au.onplaying=null;
+  return au.play()}
 let tts=null,noSynth=!('speechSynthesis'in window),sid=0;
 const GOOD=/samantha|ava|allison|zoe|google us|aria|jenny|guy|joelle|nicky/i;
 function voice(){const v=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));return v.find(x=>GOOD.test(x.name)&&/enhanced|premium|natural/i.test(x.name))||v.find(x=>GOOD.test(x.name))||null}
-function say(text,rate=.92,onW){const my=++sid;clearHi();
+// voz del teléfono, de reserva
+function sayTel(text,rate=.92,onW){const my=++sid;clearHi();
   const alt=()=>{if(my!==sid)return;if(!tts)return status('Este navegador no tiene voz para leer en inglés.');tts.speak(text,{rate:Math.max(.7,rate),language:'en'}).catch(()=>{})};
   if(noSynth)return alt();
   const S=speechSynthesis;S.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
@@ -284,7 +300,7 @@ function say(text,rate=.92,onW){const my=++sid;clearHi();
   u.onboundary=e=>{if(!onW||my!==sid||e.name==='sentence')return;bd=true;onW(text.slice(0,e.charIndex).split(' ').length-1)};
   u.onend=()=>{clearTimeout(t);if(my===sid)clearHi()};
   S.speak(u);setTimeout(()=>{if(!on&&my===sid&&!S.speaking){noSynth=true;S.cancel();alt()}},1600)}
-const quiet=()=>{sid++;try{speechSynthesis.cancel()}catch{}try{tts?.stop()}catch{}clearHi()};
+const quiet=()=>{sid++;au?.pause();try{speechSynthesis.cancel()}catch{}try{tts?.stop()}catch{}clearHi()};
 const clearHi=()=>document.querySelectorAll('.hi').forEach(e=>e.classList.remove('hi'));
 const hi=i=>{clearHi();document.querySelectorAll('.words .w')[i]?.classList.add('hi')};
 
@@ -400,6 +416,8 @@ function render(){quiet();stopMic(true);const r=route();if(!r){rev=null;G=null;c
   const it=items(r);let i=Math.min(pos[r.key]||0,it.length);const f=it.findIndex(x=>!paso(x));Q=Q&&Q.r===r.key?Q:null;if(f>=0&&i>f)i=pos[r.key]=f;if(r.t==='repaso'&&!it.length)return goTo('');if(r.t==='repaso'&&it.every(paso))i=it.length;
   if(r.t!=='repaso')pos.last=r.key;put(KP,pos);document.documentElement.style.setProperty('--f',r.l.c);
   if(i>=it.length)return end(r,it);
+  // baja de una vez la voz de este ejercicio y del siguiente
+  if(conVoz)for(const q of it.slice(i,i+2))pide(r.t==='tiempos'?loud(q,full(q)):q.e);
   r.t==='tiempos'?tense(r,it,i):r.t==='oido'?oreja(r,it,i):speak(r,it,i)}
 const move=(d)=>{const r=route(),it=items(r),i=pos[r.key]||0;if(d>0&&!paso(it[i]))return;pos[r.key]=Math.max(0,Math.min(it.length,i+d));G=null;Q=null;acum=null;render();scrollTo(0,0);const q=items(r)[pos[r.key]];if(q&&r.t!=='tiempos'&&r.t!=='repaso')say(q.e,.9)};
 
@@ -409,10 +427,10 @@ function speak(r,it,i){const x=it[i],one=!x.e.includes(' ');if(!sinMic&&!oidoP)s
   <div class="hear"><button class="btn" data-a="hear">${IC.spk}Escuchar</button><button class="btn" data-a="slow">Más lento</button></div></div></section>
   <section class="pan">${r.l.tip&&!G?`<p class="tip">${esc(r.l.tip)}</p>`:''}${segs(it,i)}<div class="cnt"><span>${one?'Palabra':'Frase'} ${i+1} de ${it.length}</span><span>Completadas: ${it.filter(paso).length}</span></div>
   ${G?result():input(i,paso(x),one)}</section>`;}
-function input(i,ok,one){if(sinMic)return`<div class="no"><b>Aquí no puedo abrir el micrófono</b><p>La app de Claude lo tiene bloqueado para las páginas. Abre OnEnglish en Safari y ahí sí funciona. Para llevarte tu progreso, usa «Pasar mi progreso» al final del inicio.</p><button class="btn main" data-a="copiar">Copiar el enlace</button></div>`;
-  return`<div class="mic"><button class="arr" data-a="prev" aria-label="Anterior" ${i?'':'disabled'}>${IC.l}</button><button class="rec" id="rec" data-a="mic" aria-label="Hablar">${IC.mic}</button><button class="arr" data-a="next" aria-label="Siguiente" ${ok?'':'disabled'}>${IC.r}</button></div><div class="lv" id="lv" hidden><i></i></div><p class="st" id="st" role="status">${why||`Toca el micrófono y lee ${one?'la palabra':'la frase'} en voz alta`}</p>`}
+function input(i,ok,one){if(sinMic)return`<div class="no"><b>Aquí no puedo abrir el micrófono</b><p>${conVoz?'Esta ventana no da permiso al micrófono. Copia el enlace y ábrelo en Safari o en Chrome.':'La app de Claude lo tiene bloqueado para las páginas. Abre OnEnglish en Safari y ahí sí funciona. Para llevarte tu progreso, usa «Pasar mi progreso con un código» en Perfil.'}</p><button class="btn main" data-a="copiar">Copiar el enlace</button></div>`;
+  return`<div class="mic"><button class="arr" data-a="prev" aria-label="Anterior" ${i?'':'disabled'}>${IC.l}</button><button class="rec" id="rec" data-a="mic" aria-label="Hablar">${IC.mic}</button><button class="arr" data-a="next" aria-label="Siguiente" ${ok?'':'disabled'}>${IC.r}</button></div><div class="lv" id="lv" hidden><i></i></div><p class="st" id="st" role="status">${why||`Toca el micrófono y lee ${one?'la palabra':'la frase'} en voz alta`}</p>${why?eligeMic():''}`}
 function result(){const bad=G.w.map((g,i)=>({...g,w:G.t[i]})).filter(g=>g.n<3&&(g.n<2||g.t)),pc=G.pc,sigue=paso(cur());
-  return`<div class="res" role="status"><b>${pc}%</b><span>${G.ok?pc>=92?'¡Excelente pronunciación!':'¡Aprobada! Ya se entiende todo.':`Te falta${G.w.filter(y=>y.n<2).length>1?'n':''}: <b style="font-size:inherit;letter-spacing:0">${G.t.filter((_,i)=>G.w[i].n<2).map(esc).join(', ')}</b>. Repite; las aprobadas se guardan.`}</span></div>
+  return`<div class="res" role="status"><b>${pc}%</b><span>${G.ok?pc>=92?'¡Excelente pronunciación!':'¡Aprobada! Ya se entiende todo.':`Te falta${G.w.filter(y=>y.n<2).length>1?'n':''}: <b style="font-size:inherit;letter-spacing:0">${G.t.filter((_,i)=>G.w[i].n<2).map(esc).join(', ')}</b>. Repite; las aprobadas se guardan.`}</span></div>${!G.ok&&ruidoso?`<p class="tip">${ruidoso}</p>${eligeMic()}`:''}
   ${bad.length?`<div class="bad">${bad.map(b=>`<button data-a="word" data-v="${esc(b.w)}"><span class="tag s${b.n}">${esc(b.w)}</span><span>${b.t}</span>${IC.spk}</button>`).join('')}</div>`:''}
   ${vistos<6?`<div class="key">${[3,2,1,0].map(n=>`<span><i class="s${n}"></i>${NAME[n]}</span>`).join('')}</div>`:''}
   <button class="btn" style="width:100%;margin-top:16px" data-a="mivoz">${IC.spk}Oír cómo la dije</button>
@@ -424,30 +442,44 @@ const cur=()=>{const r=route();return items(r)[pos[r.key]||0]};
 const pinta=n=>{document.getElementById('ws')?.classList.add('live');document.querySelectorAll('.words .w').forEach((e,i)=>e.classList.toggle('on',i<n))};
 // baja el audio a 16 kHz promediando
 function a16(b,sr,st){const k=sr/16000,o=[];let p=st.p;for(;p+k<=b.length;p+=k){let s=0,n=0;for(let j=Math.max(0,p|0);j<p+k;j++){s+=b[j];n++}o.push(s/n)}st.p=p-b.length;if(st.p<0)st.p=0;return Float32Array.from(o)}
-async function mic(){if(rec0)return rec0.listo?.();quiet();why='';voz=null;
+async function mic(){if(rec0)return rec0.listo?.();quiet();why='';voz=null;sesion('play-and-record');
   const x=cur(),n=limpia(x.e).length,me=rec0={vivo:true};if(acum?.e!==x.e)acum=null;
-  const AC=window.AudioContext||window.webkitAudioContext,ac=me.ac=new AC();ac.resume();
-  prep=true;aviso();let O;
-  try{me.s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}
-  catch(e){prep=false;cerrar(me);if(rec0===me)rec0=null;if(e.name==='NotFoundError')why='No encontré un micrófono.';else if(window.claude&&!permitido)sinMic=true;else why='El micrófono está bloqueado. Dale permiso en los ajustes del navegador y toca otra vez.';return redraw()}
-  try{O=await oido()}catch{prep=false;cerrar(me);if(rec0===me)rec0=null;why='No pude cargar el evaluador. Revisa tu conexión y toca otra vez.';return redraw()}
+  prep=true;aviso();let O,Toma;const cual=get('ingles-mic','');
+  const abre=id=>navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:true,...(id&&{deviceId:{exact:id}})}});
+  try{try{me.s=await abre(cual)}catch(e){if(!cual||e.name==='NotAllowedError')throw e;put('ingles-mic','');me.s=await abre()}}
+  catch(e){prep=false;cerrar(me);if(rec0===me)rec0=null;if(e.name==='NotFoundError')why='No encontré un micrófono.';else if(e.name==='NotReadableError')why='Otro programa está usando el micrófono. Ciérralo y toca otra vez.';else if(window.claude&&!permitido)sinMic=true;else why='El micrófono está bloqueado. Dale permiso en los ajustes del navegador y toca otra vez.';return redraw()}
+  // se crea con el micrófono ya abierto: en iPhone, antes, sale con otra velocidad y distorsiona
+  const ac=me.ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  try{[O,{Toma}]=await Promise.all([oido(),import(new URL('voz/toma.js',document.baseURI).href)])}catch{prep=false;cerrar(me);if(rec0===me)rec0=null;why='No pude cargar el evaluador. Revisa tu conexión y toca otra vez.';return redraw()}
+  navigator.mediaDevices.enumerateDevices?.().then(d=>{micros=d.filter(m=>m.kind==='audioinput'&&m.deviceId&&m.deviceId!=='communications').map(m=>({id:m.deviceId,n:m.label||'Micrófono'}))}).catch(()=>{});
   prep=false;if(rec0!==me)return cerrar(me);
   O.preparar(esperadas(x));O.empezar();me.O=O;listening=true;pinta(0);
   const b=document.getElementById('rec');b.classList.add('on');b.innerHTML=IC.stop;b.setAttribute('aria-label','Parar');status('Escuchando…');const lv=document.getElementById('lv');lv.hidden=false;
-  const src=ac.createMediaStreamSource(me.s),pr=ac.createScriptProcessor(4096,1,1),st={p:0},buf=[];let tot=0,piso=1,ini=-1,fin=0,lit=0,cola=[],nc=0;
-  pr.onaudioprocess=e=>{if(!listening||rec0!==me)return;const a=a16(e.inputBuffer.getChannelData(0),ac.sampleRate,st);let s=0;for(const v of a)s+=v*v;const rms=Math.sqrt(s/a.length);
-    buf.push(a);tot+=a.length;if(tot>1600)piso=Math.min(piso*1.02,Math.max(rms,.0004));const habla=tot>1600&&rms>Math.max(.004,piso*3.2);
-    lv.firstChild.style.width=Math.min(100,rms*700)+'%';if(habla){if(ini<0)ini=tot-a.length;fin=tot}
-    cola.push(a);nc+=a.length;if(ini>=0&&nc>2400){const c=new Float32Array(nc);let o=0;for(const v of cola){c.set(v,o);o+=v.length}cola=[];nc=0;try{const k=O.oir(c);if(k>lit){lit=k;pinta(Math.min(lit,n))}}catch{}}
-    const calla=(tot-fin)/16000;if(ini>=0&&(lit>=n&&calla>.55||calla>1.5)||tot>16000*14||ini<0&&tot>16000*7)me.listo()};
-  src.connect(pr);pr.connect(ac.destination);
-  me.listo=()=>{if(!listening)return;listening=false;pr.disconnect();src.disconnect();cerrar(me);O.parar();
-    if(ini<0){rec0=null;why='No te escuché. Acércate un poco y habla más fuerte.';return redraw()}
+  const src=ac.createMediaStreamSource(me.s),st={p:0},toma=new Toma();let lit=0,cola=[],nc=0,gana=1,gasto=0,oyo=0,envivo=true,bajo=0;
+  const llega=f=>{if(!listening||rec0!==me)return;const a=a16(f,ac.sampleRate,st),r=toma.mete(a);
+    lv.firstChild.style.width=Math.max(2,Math.min(100,(r.db-4)*3.2))+'%';
+    if(!r.hablo&&r.dur>2.5&&!bajo){bajo=1;status('Habla ahora. Todavía no te escucho.')}else if(r.hablo&&bajo===1){bajo=2;status('Escuchando…')}
+    cola.push(a);nc+=a.length;
+    if(envivo&&r.hablo&&nc>2400){const c=new Float32Array(nc);let o=0,m=0;for(const v of cola){c.set(v,o);o+=v.length}for(const v of c)m=Math.max(m,Math.abs(v));if(gana===1)gana=Math.min(40,.4/(m||1));for(let i=0;i<c.length;i++)c[i]=Math.max(-1,Math.min(1,c[i]*gana));cola=[];nc=0;const t0=performance.now();try{const k=O.oir(c);if(k>lit){lit=k;pinta(Math.min(lit,n))}}catch{}gasto+=performance.now()-t0;oyo+=c.length/16;
+      // en un equipo lento no se evalúa en vivo, para no perder audio
+      if(oyo>600&&gasto>oyo*.6)envivo=false}
+    else if(!envivo&&r.hablo)pinta(Math.min(n,lit=Math.max(lit,Math.min(n,(r.dur-toma.ini*.02)/.4|0))));
+    if(r.fin||r.hablo&&lit>=n&&r.calla>(envivo?.7:1.2)&&(toma.ult-toma.ini)*.02>n*.13)me.listo()};
+  let nodo;try{const m=URL.createObjectURL(new Blob([`registerProcessor('oye',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0}process(i){const c=i[0][0];if(c){this.b.set(c,this.n);this.n+=c.length;if(this.n>=2048){this.port.postMessage(this.b.slice());this.n=0}}return true}})`],{type:'text/javascript'}));await ac.audioWorklet.addModule(m);URL.revokeObjectURL(m);nodo=new AudioWorkletNode(ac,'oye',{numberOfInputs:1,numberOfOutputs:1});nodo.port.onmessage=e=>llega(e.data)}
+  catch{nodo=ac.createScriptProcessor(4096,1,1);nodo.onaudioprocess=e=>llega(e.inputBuffer.getChannelData(0).slice())}
+  if(rec0!==me)return cerrar(me);
+  // si el micrófono no entrega nada, avisa
+  me.t=setTimeout(()=>{if(rec0===me&&listening&&!toma.n){listening=false;cerrar(me);O.parar();rec0=null;why='El micrófono no está enviando sonido. Prueba con otro.';redraw()}},4000);
+  me.listo=()=>{if(!listening)return;listening=false;nodo.disconnect();src.disconnect();cerrar(me);O.parar();const a=toma.audio();window.__toma=toma;
+    if(!a){rec0=null;why='No te escuché. Acércate al micrófono y habla con voz normal.';return redraw()}
     pinta(n);b.classList.remove('on');b.innerHTML=IC.mic;b.disabled=true;lv.hidden=true;status('Evaluando pronunciación…');
-    setTimeout(()=>{if(rec0!==me)return;const all=new Float32Array(tot);let o=0;for(const v of buf){all.set(v,o);o+=v.length}
-      const a=all.slice(Math.max(0,ini-4800),Math.min(tot,fin+4000));let mx=0;for(const v of a)mx=Math.max(mx,Math.abs(v));const g=Math.min(30,.6/(mx||1));for(let i=0;i<a.length;i++)a[i]*=g;
-      let R;try{R=O.evaluar(a)}catch{rec0=null;why='No pude evaluar esa toma. Toca y repite.';return redraw()}rec0=null;voz=a;finish(x,R)},40)}}
-function cerrar(m){m.s?.getTracks().forEach(t=>t.stop());m.ac?.state!=='closed'&&m.ac?.close().catch(()=>{})}
+    setTimeout(()=>{if(rec0!==me)return;let R;try{R=O.evaluar(a)}catch{rec0=null;why='No pude evaluar esa toma. Toca y repite.';return redraw()}rec0=null;voz=a;
+      const mal=R.filter(y=>y.n===0).length;ruidoso=toma.snr<12?'Hay mucho ruido o el micrófono está lejos. Acércate y repite.':mal>R.length/2?'Si la dijiste bien, prueba más cerca del micrófono.':'';finish(x,R)},40)};
+  src.connect(nodo);nodo.connect(ac.destination)}
+let micros=[],ruidoso='';
+const eligeMic=()=>micros.length>1&&!/iPhone|iPad|Android/.test(navigator.userAgent)?`<label class="cual">Micrófono<select id="cual">${micros.map(m=>`<option value="${esc(m.id)}" ${m.id===get('ingles-mic','')?'selected':''}>${esc(m.n)}</option>`).join('')}</select></label>`:'';
+$.addEventListener('change',e=>{if(e.target.id==='cual')put('ingles-mic',e.target.value)});
+function cerrar(m){clearTimeout(m.t);m.s?.getTracks().forEach(t=>t.stop());m.ac?.state!=='closed'&&m.ac?.close().catch(()=>{});sesion('playback')}
 function stopMic(){const m=rec0;rec0=null;prep=false;if(m){listening=false;cerrar(m);m.O?.parar()}}
 function wav(a){const b=new DataView(new ArrayBuffer(44+a.length*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt()));w(0,'RIFF');b.setUint32(4,36+a.length*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,16000,true);b.setUint32(28,32000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,a.length*2,true);a.forEach((v,i)=>b.setInt16(44+i*2,Math.max(-1,Math.min(1,v))*32767,true));return new Blob([b],{type:'audio/wav'})}
 function redraw(){const r=route();if(r&&r.t!=='tiempos'){const it=items(r),i=pos[r.key]||0;if(i<it.length)speak(r,it,i)}}
@@ -541,8 +573,8 @@ const A={go(v){G=null;Q=null;acum=null;if(route()?.t!==undefined||v){const n=v==
   salir(){subir().finally(()=>Cu.salir())},
   unirme(){ajuste({c:true});genteT=0;gente=null;render()},salirme(){ajuste({c:false});Cu.borrar('onenglish_comunidad/'+U.uid).catch(()=>{});render()},
   mete(v,b){try{P=merge(P,JSON.parse(decodeURIComponent(escape(atob(document.getElementById('cod').value.trim())))));save();perfil()}catch{b.textContent='Ese código no está completo'}},
-  mivoz(){quiet();if(voz){const a=new Audio(URL.createObjectURL(wav(voz)));a.play().catch(()=>{})}},
-  copiar(v,b){navigator.clipboard.writeText('https://emmanuel12334.github.io/OnEnglish/').then(()=>b.textContent='Copiado. Pégalo en Safari',()=>b.textContent='emmanuel12334.github.io/OnEnglish')},
+  mivoz(){quiet();if(voz){sesion('playback');const a=au||new Audio();a.src=URL.createObjectURL(wav(voz));a.defaultPlaybackRate=a.playbackRate=1;a.onplaying=null;a.play().catch(()=>{})}},
+  copiar(v,b){navigator.clipboard.writeText('https://emmanuel12334.github.io/OnEnglish/').then(()=>b.textContent='Copiado. Pégalo en el navegador',()=>b.textContent='emmanuel12334.github.io/OnEnglish')},
   pick(v,b){if(Q.st==='bad')Q.st='';const j=+v;Q.pick.push(j);const w=Q.pool[j];render();if(!b.dataset.mudo)say(loud(cur(),w),.85)},
   unpick(v,b){if(b.dataset.w)return say(loud(cur(),b.textContent),.8);Q.pick.splice(+v,1);Q.st='';render()},
   clear(){Q.pick=[];Q.st='';render()},check,hint(){Q.hint=true;Q.st='';render()},
