@@ -1,0 +1,6 @@
+const V='ingles-f0b108f655',F=["./", "datos/temas.json", "datos/viejo.json", "datos/voces.json", "icono-180.png", "icono-192.png", "icono-512.png", "img/d0.webp", "img/d1.webp", "img/d10.webp", "img/d11.webp", "img/d12.webp", "img/d13.webp", "img/d14.webp", "img/d15.webp", "img/d16.webp", "img/d17.webp", "img/d18.webp", "img/d19.webp", "img/d2.webp", "img/d20.webp", "img/d3.webp", "img/d4.webp", "img/d5.webp", "img/d6.webp", "img/d7.webp", "img/d8.webp", "img/d9.webp", "manifest.webmanifest", "voz/modelo.json", "voz/motor.js", "voz/motor.wasm", "voz/oido.js"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ingles-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+ if(e.request.mode==='navigate')return e.respondWith(caches.match('./').then(r=>r||fetch(e.request)));
+ e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});

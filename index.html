@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>OnEnglish</title>
+<meta name="claude:search" content="OnEnglish, app para practicar inglés desde el español, parecida a una app de idiomas. La persona ve la imagen de una palabra o frase corta, la dice al micrófono y cada palabra se pinta de verde, amarillo, azul o rojo. También convierte frases a pasado con yesterday y a futuro con tomorrow (will y going to) tocando palabras. Más de 550 temas con dibujos 3D, en categorías, con buscador, ejercicios de oído, sonidos difíciles, repaso y racha diaria, barra verde si el tema está completo y amarilla si está iniciado. Evalúa los sonidos en el propio teléfono.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OnEnglish"><meta name="theme-color" content="#ff9fc6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131217);--ink:light-dark(#17151c,#f5f3f7);--soft:light-dark(#f1eff3,#232129);--dim:light-dark(#625e6b,#aaa5b5);--line:light-dark(#d9d5de,#3b3844);--g:#7be495;--y:#ffe066;--b:#86bcff;--r:#ff8f8f;--f:#ff9fc6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,p{margin:0}svg{display:block}.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{min-height:50px;padding:0 20px;border-radius:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--soft)}
+.main{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:#ff9fc6;color:#17151c;overflow:hidden}
+.hero>div{max-width:1000px;margin:auto;padding:22px 20px 0;display:grid}
+.hero h1{font-size:clamp(36px,10vw,52px);line-height:1.02;font-weight:700;letter-spacing:-.03em}
+.hero svg.bike{width:100%;max-width:480px;margin:6px auto -8px}
+.go{background:#17151c;color:#fff;width:100%}
+.go+p{font-size:14px;margin-top:8px}
+.home{max-width:1000px;margin:auto;padding:24px 20px 40px}
+.home h2{font-size:22px;line-height:1.2;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.tile{border-radius:17px;background:var(--soft);text-align:left;padding:7px 7px 9px;display:flex;flex-direction:column;gap:3px}
+.tile .pic{height:88px;width:100%;background:var(--f);border-radius:12px;padding:9px 4px;margin-bottom:4px;overflow:hidden}.tile b{font-size:15px;overflow-wrap:anywhere;line-height:1.2;padding:0 2px}.tile small{font-size:13px;padding:0 2px;color:var(--dim)}
+.bar{height:8px;border-radius:9px;background:var(--line);width:100%;display:block;margin-top:auto}.bar.go3{background:light-dark(#22b04f,#4fce74)}.bar.go2{background:light-dark(#f7c400,#ffd43b)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#q{width:100%;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 16px;margin-bottom:22px}
+.cat{margin-bottom:30px}.cat header{display:grid;grid-template-columns:1fr 96px;gap:2px 14px;align-items:center;margin-bottom:10px}.cat h2{margin:0}.cat header p{font-size:14px;color:var(--dim);grid-row:2}.cat .pg{grid-area:1/2/3/3;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.cat .pg i{display:block;height:100%;background:light-dark(#22b04f,#4fce74)}
+.more{width:100%;margin-top:10px}.cred{font-size:13px;color:var(--dim)}.cred a{color:inherit}
+.no{background:var(--soft);border-radius:18px;padding:18px;margin-top:14px;display:grid;gap:12px}.no b{font-size:18px;line-height:1.25}
+.lv{height:6px;border-radius:6px;background:var(--line);width:140px;margin:10px auto 0;overflow:hidden}.lv i{display:block;height:100%;width:0;background:#e5342b}
+.load{padding:40px 20px;text-align:center}
+@media(min-width:680px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.hero>div{grid-template-columns:1fr 1.2fr;align-items:center;column-gap:24px}.hero .t{padding-bottom:22px}.go{width:auto}}
+/* lección */
+.top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:6px 10px;max-width:640px;margin:auto}
+.top h1{font-size:18px;text-align:center;line-height:1.2}.top button{height:44px;display:grid;place-items:center}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;max-width:640px;margin:auto;padding:0 16px 10px;gap:6px}
+.tabs button{min-height:52px;padding:6px 8px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:12px;font-weight:500;font-size:15px;color:var(--dim)}
+.tabs [aria-current=true]{background:var(--soft);color:var(--ink);font-weight:600}
+.stage{background:var(--f)}.pic{display:flex;align-items:flex-end;justify-content:center;position:relative}
+.stage .pic{height:clamp(170px,27vh,260px);padding:14px 0;max-width:640px;margin:auto}
+.im{height:100%;aspect-ratio:1;background-repeat:no-repeat;flex:none}.stage .im{filter:drop-shadow(0 8px 0 #17151c1f)}
+.im+.im{height:58%;margin-left:-20px}.pic svg{height:100%;width:100%}
+.words{background:#17151c;color:#fff}.words>div{max-width:640px;margin:auto;padding:16px 16px 14px}
+.say{display:flex;flex-wrap:wrap;gap:7px}
+.w{font-size:clamp(21px,6vw,26px);font-weight:600;line-height:1.2;padding:7px 10px;border-radius:11px;background:#302d38;color:#fff;transition:background .15s,color .15s}
+.words .w:focus-visible{outline-color:#fff}
+.words.live .w{color:#8d8899;background:#26232d}.words.live .w.on{background:#fff;color:#17151c}
+.w.hi{background:#fff;color:#17151c}
+.s3,.words .s3{background:var(--g);color:#17151c}.s2,.words .s2{background:var(--y);color:#17151c}.s1,.words .s1{background:var(--b);color:#17151c}.s0,.words .s0{background:var(--r);color:#17151c}
+.words p{color:#c4bfce;margin-top:10px;font-size:15px}
+.hear{display:flex;gap:8px;margin-top:12px}.hear .btn{background:#302d38;color:#fff;min-height:44px;font-size:15px;padding:0 14px}
+/* panel */
+.pan{max-width:640px;margin:auto;padding:14px 16px 32px}
+.seg{display:flex;gap:4px;margin-bottom:6px}.seg i{flex:1;height:8px;border-radius:8px;background:var(--line)}.seg .s3{background:light-dark(#22b04f,#4fce74)}.seg .s2{background:light-dark(#f7c400,#ffd43b)}.seg .s1{background:light-dark(#4b97f0,#7ab5ff)}.seg .s0{background:light-dark(#ef6262,#ff8f8f)}.seg i.now{outline:2px solid var(--ink);outline-offset:1px}
+.cnt{display:flex;justify-content:space-between;font-size:14px;color:var(--dim)}
+.mic{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;justify-items:center;margin-top:12px}
+.arr{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}.arr:disabled{opacity:.3}
+.rec{width:92px;height:92px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}.rec .ic{width:38px;height:38px}
+.rec.on{background:#e5342b;color:#fff;animation:p 1.3s infinite}@keyframes p{50%{box-shadow:0 0 0 14px #e5342b33}}
+.st{text-align:center;color:var(--dim);margin-top:10px;font-size:15px}
+.lnk{text-decoration:underline;text-underline-offset:3px;color:var(--dim);font-size:14px;min-height:44px;display:block;margin:2px auto 0}
+.res{display:flex;align-items:center;gap:14px;margin-top:12px}.res b{flex:none;font-size:44px;line-height:1;letter-spacing:-.03em}.res span{font-weight:500}
+.bad{display:grid;gap:8px;margin-top:12px}.bad button{display:grid;grid-template-columns:auto 1fr 24px;align-items:center;gap:10px;text-align:left;background:var(--soft);border-radius:14px;padding:8px 12px 8px 8px;font-size:14px;min-height:48px}
+.tag{border-radius:9px;padding:5px 9px;font-weight:600;font-size:16px}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px;margin-top:14px;color:var(--dim)}.key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
+/* oído */
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.op{border-radius:18px;background:var(--soft);border:3px solid transparent;padding:10px;min-height:64px;font-size:20px;font-weight:600}.op .pic{height:92px}.op.bien{border-color:light-dark(#22b04f,#4fce74)}.op.mal{border-color:light-dark(#ef6262,#ff8f8f);opacity:.6}
+.oye{display:grid;justify-items:center;gap:12px;padding:26px 16px}.oye .rec{background:#17151c;color:#fff}.oye p{color:#17151c;font-weight:500;text-align:center}
+.tip{background:var(--soft);border-radius:16px;padding:13px 16px;font-size:15px;margin-bottom:12px}
+.hoy{background:var(--soft);border-radius:20px;padding:16px;margin-bottom:28px;display:grid;gap:12px}.hoy h2{margin:0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.hoy h2 span{font-size:15px;font-weight:500;color:var(--dim)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;color:var(--dim)}.dias i{display:block;height:12px;border-radius:6px;background:var(--line);margin-bottom:4px}.dias .si i{background:light-dark(#f7c400,#ffd43b)}.dias .ya i{background:light-dark(#22b04f,#4fce74)}
+.ruta{display:grid;gap:8px}.guarda{margin:20px 0;border-top:1px solid var(--line);padding-top:14px}.guarda summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}.guarda textarea{width:100%;height:80px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:10px;font:13px monospace;margin:10px 0}
+/* tiempos */
+.conv{font-size:19px;font-weight:600;margin-top:14px;line-height:1.3}.conv em{font-style:normal;background:var(--f);color:#17151c;border-radius:7px;padding:1px 7px}.conv small{display:block;font-size:14px;font-weight:400;color:var(--dim);margin-top:5px}
+.box{min-height:68px;border-radius:16px;border:2px dashed var(--line);margin:12px 0;padding:10px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--dim)}
+.box.ok{border:2px solid var(--g)}
+.pool{display:flex;flex-wrap:wrap;gap:8px}.wd{min-height:46px;padding:0 15px;border-radius:13px;border:2px solid var(--line);font-size:18px;font-weight:500;color:var(--ink);background:var(--bg)}
+.wd:disabled{opacity:.22}.wd.s3,.wd.s0{border-color:transparent;color:#17151c}.wd.s3{background:var(--g)}.wd.s0{background:var(--r)}
+.note{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:14px;font-size:15px}.note b{display:block;font-size:17px;margin-bottom:3px}.note p+p{margin-top:6px}
+.act{display:grid;grid-template-columns:1fr 54px;gap:10px;margin-top:16px}.act .btn{padding:0 10px}
+.end{text-align:center;padding:36px 16px;max-width:520px;margin:auto}.end h2{font-size:32px;line-height:1.08;margin-bottom:8px}.end .btn{width:100%;margin-top:10px}.end .seg{margin:20px 0}
+</style>
+<main id="app"><p class="load">Cargando temas…</p></main>
+
+<script>
+(async()=>{
+/* ───────── contenido ───────── */
+// palabra | español | cómo suena | imagen
+// sujeto | presente | base | pasado | am/is/are | resto | español: hoy/ayer/will/going to | resto en español | imagen
+const L=[
+{id:'bici',n:'La bicicleta',c:'#ff9fc6',w:`bike|bicicleta|báik|bike
+seat|asiento|síit|bike:seat
+handlebars|manubrio|jándel-bars|bike:bars
+brakes|frenos|bréiks|bike:brakes
+wheels|ruedas|uíils|bike:wheels
+pedals|pedales|pédols|bike:pedals`,f:`This|is|be|was|is|my bike|Esta es/Esta era/Esta será/Esta va a ser|mi bicicleta|bike
+I|sit|sit|sat|am|on the seat|Me siento/Me senté/Me sentaré/Voy a sentarme|en el asiento|bike:seat
+I|squeeze|squeeze|squeezed|am|the brakes to stop the bike|Aprieto/Apreté/Apretaré/Voy a apretar|los frenos para parar la bici|bike:brakes
+She|holds|hold|held|is|the handlebars|Ella agarra/Ella agarró/Ella agarrará/Ella va a agarrar|el manubrio|bike:bars
+The wheels|are|be|were|are|new|Las ruedas son/Las ruedas eran/Las ruedas serán/Las ruedas van a ser|nuevas|bike:wheels
+He|pushes|push|pushed|is|the pedals|Él empuja/Él empujó/Él empujará/Él va a empujar|los pedales|bike:pedals`},
+{id:'cocina',n:'La cocina',c:'#ffb48a',w:`egg|huevo|eg|egg
+bread|pan|bred|bread
+coffee|café|cófi|hot_beverage
+rice|arroz|ráis|cooked_rice
+soup|sopa|sup|pot_of_food
+spoon|cuchara|spuun|spoon`,f:`I|cook|cook|cooked|am|two eggs|Cocino/Cociné/Cocinaré/Voy a cocinar|dos huevos|cooking+egg
+He|drinks|drink|drank|is|coffee|Él toma/Él tomó/Él tomará/Él va a tomar|café|hot_beverage
+We|eat|eat|ate|are|rice|Comemos/Comimos/Comeremos/Vamos a comer|arroz|cooked_rice+spoon
+She|cuts|cut|cut|is|the bread|Ella corta/Ella cortó/Ella cortará/Ella va a cortar|el pan|bread+kitchen_knife
+The soup|is|be|was|is|hot|La sopa está/La sopa estaba/La sopa estará/La sopa va a estar|caliente|pot_of_food
+I|wash|wash|washed|am|the spoon|Lavo/Lavé/Lavaré/Voy a lavar|la cuchara|spoon+bubbles`},
+{id:'casa',n:'Mi casa',c:'#b9b4ff',w:`door|puerta|dor|door
+window|ventana|uíndou|window
+bed|cama|bed|bed
+key|llave|kii|key
+chair|silla|cher|chair
+couch|sofá|káuch|couch_and_lamp`,f:`I|open|open|opened|am|the door|Abro/Abrí/Abriré/Voy a abrir|la puerta|door+key
+She|closes|close|closed|is|the window|Ella cierra/Ella cerró/Ella cerrará/Ella va a cerrar|la ventana|window
+I|sleep|sleep|slept|am|in my bed|Duermo/Dormí/Dormiré/Voy a dormir|en mi cama|bed+zzz
+He|finds|find|found|is|the key|Él encuentra/Él encontró/Él encontrará/Él va a encontrar|la llave|key+magnifying_glass_tilted_left
+We|clean|clean|cleaned|are|the house|Limpiamos/Limpiamos/Limpiaremos/Vamos a limpiar|la casa|house+broom
+They|fix|fix|fixed|are|the chair|Ellos arreglan/Ellos arreglaron/Ellos arreglarán/Ellos van a arreglar|la silla|chair+hammer`},
+{id:'ciudad',n:'La ciudad',c:'#8fd0f5',w:`car|carro|car|automobile
+bus|autobús|bas|bus
+traffic light|semáforo|tráfic láit|vertical_traffic_light
+airplane|avión|érplein|airplane
+money|dinero|máni|money_with_wings
+hospital|hospital|jóspitol|hospital`,f:`I|drive|drive|drove|am|my car|Manejo/Manejé/Manejaré/Voy a manejar|mi carro|automobile
+We|take|take|took|are|the bus|Tomamos/Tomamos/Tomaremos/Vamos a tomar|el autobús|bus
+The light|is|be|was|is|red|La luz está/La luz estaba/La luz estará/La luz va a estar|en rojo|vertical_traffic_light+red_circle
+She|goes|go|went|is|to the hospital|Ella va/Ella fue/Ella irá/Ella va a ir|al hospital|hospital
+I|buy|buy|bought|am|a ticket|Compro/Compré/Compraré/Voy a comprar|un boleto|ticket+money_with_wings
+They|walk|walk|walked|are|to the park|Ellos caminan/Ellos caminaron/Ellos caminarán/Ellos van a caminar|al parque|deciduous_tree+person_walking`},
+{id:'ropa',n:'La ropa',c:'#ff9d94',w:`shirt|camisa|shert|t-shirt
+shoes|zapatos|shuus|running_shoe
+pants|pantalones|pants|jeans
+hat|sombrero|jat|top_hat
+glasses|lentes|gláses|glasses
+coat|abrigo|cóut|coat`,f:`I|wear|wear|wore|am|a green shirt|Uso/Usé/Usaré/Voy a usar|una camisa verde|t-shirt
+He|buys|buy|bought|is|new shoes|Él compra/Él compró/Él comprará/Él va a comprar|zapatos nuevos|shopping_bags+running_shoe
+She|washes|wash|washed|is|her pants|Ella lava/Ella lavó/Ella lavará/Ella va a lavar|sus pantalones|jeans+bubbles
+My hat|is|be|was|is|black|Mi sombrero es/Mi sombrero era/Mi sombrero será/Mi sombrero va a ser|negro|top_hat
+I|lose|lose|lost|am|my glasses|Pierdo/Perdí/Perderé/Voy a perder|mis lentes|glasses+magnifying_glass_tilted_left
+They|need|need|needed|are|a coat|Ellos necesitan/Ellos necesitaron/Ellos necesitarán/Ellos van a necesitar|un abrigo|coat`},
+{id:'dia',n:'Mi día',c:'#ecd2ab',w:`phone|teléfono|fóun|mobile_phone
+computer|computadora|compiúter|laptop
+book|libro|buk|open_book
+clock|reloj|clok|alarm_clock
+dog|perro|dog|dog
+friends|amigos|frends|people_hugging`,f:`I|wake|wake|woke|am|up early|Me despierto/Me desperté/Me despertaré/Voy a despertarme|temprano|alarm_clock+sunrise
+I|work|work|worked|am|on my computer|Trabajo/Trabajé/Trabajaré/Voy a trabajar|en mi computadora|laptop
+She|reads|read|read|is|a book|Ella lee/Ella leyó/Ella leerá/Ella va a leer|un libro|open_book
+He|walks|walk|walked|is|the dog|Él pasea/Él paseó/Él paseará/Él va a pasear|al perro|dog
+We|call|call|called|are|our friends|Llamamos/Llamamos/Llamaremos/Vamos a llamar|a nuestros amigos|people_hugging+telephone_receiver
+I|am|be|was|am|tired|Estoy/Estaba/Estaré/Voy a estar|cansado|tired_face+zzz`}];
+for(const l of L){
+  l.w=l.w.split('\n').map((x,i)=>{const[e,s,h,img]=x.split('|');return{id:l.id+'-w'+i,e,s,h,img}});
+  l.f=l.f.split('\n').map((x,i)=>{const[S,V,B,P,be,R,es,er,img]=x.split('|'),E=es.split('/').map(v=>v+' '+er);
+    return{id:l.id+'-f'+i,e:`${S} ${V} ${R}`,s:E[0],img,S,V,B,P,be,R,E,past:`${S} ${P} ${R}`,will:`${S} will ${B} ${R}`,going:`${S} ${be} going to ${B} ${R}`}})}
+for(const l of L){l.c0='Para empezar';l.en='';l.i=l.id==='bici'?'bike':{cocina:'cooking',casa:'house',ciudad:'bus',ropa:'running_shoe',dia:'alarm_clock'}[l.id]}
+const bajar=async u=>{for(let k=0;;k++)try{const r=await fetch(u);if(!r.ok)throw 0;return await r.json()}catch(e){if(k>2)throw e;await new Promise(r=>setTimeout(r,600*(k+1)))}};
+let T,DIC,DIB;try{const[a,b]=await Promise.all([bajar('datos/temas.json'),bajar('datos/voces.json')]);T=a;DIC=b.dic;DIB=b.dib}catch{document.getElementById('app').innerHTML='<p class="load">No pude cargar los temas. Revisa tu conexión y vuelve a abrir la app.</p>';return}
+const PAL=['#ffb48a','#8fd0f5','#b9b4ff','#ff9fc6','#ecd2ab','#ff9d94','#9fdcc9'],cats=['Para empezar','Sonidos difíciles'],TX=Object.fromEntries(T.map(t=>[t.id,t]));
+const mk=(id,f,img)=>{const o={id:id+'-f'+f.i,e:f.e,s:f.s,img};if(f.v){const[S,V,B,P,be,R]=f.v,j=(...a)=>a.filter(Boolean).join(' ');Object.assign(o,{S,V,B,P,be,R,past:j(S,P,R),will:j(S,'will',B,R),going:j(S,be,'going to',B,R)})}return o};
+for(const t of T){let k=cats.indexOf(t.c);if(k<0)k=cats.push(t.c)-1;const C=t.w[0].toUpperCase()+t.w.slice(1);
+  if(t.tip){const g=w=>DIB[w]?w:'speaking_head';L.push({id:t.id,n:C,sp:t.s,c0:t.c,c:'#c9c2ff',i:t.id==='sonth'||t.id==='sondh'?'tongue':t.id==='sonz'?'ear':'mouth',tip:t.tip,par:t.par,w:t.pal.map(([e,s2])=>{const p=t.par.find(p=>p.includes(e)),o=p&&p.find(x=>x!==e);return{id:t.id+'-w'+e.toLowerCase(),e,s:s2,img:g(e),otra:o}}),f:t.f.map(f=>mk(t.id,f,'speaking_head'))});continue}
+  L.push({id:t.id,n:C,sp:t.s,c0:t.c,c:PAL[k%PAL.length],i:t.i,w:[t,...t.x.map(x=>TX[x])].map(x=>({id:t.id+'-w'+x.id,e:x.w,s:x.s,h:x.h,img:x.i})),
+    f:t.f.map(f=>mk(t.id,f,t.i))})}
+const TAB={palabras:'Palabras',oido:'Oído',frases:'Frases',tiempos:'Tiempos'};
+const conT=l=>l.f.filter(f=>f.B).slice(0,3),tabsDe=l=>Object.keys(TAB).filter(k=>k!=='tiempos'||conT(l).length);
+
+/* ───────── dibujos ───────── */
+const VB={bike:'14 50 372 226',seat:'78 58 180 110',bars:'214 48 180 110',brakes:'214 60 190 116',wheels:'14 110 372 166',pedals:'100 146 190 116'};
+function bike(p='bike'){
+  const o=k=>p==='bike'||p===k?1:.28,h=k=>p===k?'#e5145f':'#17151c',spk=(x)=>[0,30,60,90,120,150].map(a=>`<path d="M${x-58} 205h116" transform="rotate(${a} ${x} 205)"/>`).join('');
+  const wheel=x=>`<circle cx="${x}" cy="205" r="62" fill="#fff" fill-opacity=".45" stroke="${h('wheels')}" stroke-width="9"/><g stroke="${h('wheels')}" stroke-width="1.6" opacity=".55">${spk(x)}</g><circle cx="${x}" cy="205" r="7" fill="${h('wheels')}"/>`;
+  return `<svg class="bike" viewBox="${VB[p]}" role="img" aria-label="Bicicleta${p==='bike'?'':': parte resaltada'}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  ${p==='bike'?'<ellipse cx="200" cy="271" rx="170" ry="5" fill="#17151c" opacity=".18"/>':''}
+  <g opacity="${o('wheels')}">${wheel(95)}${wheel(305)}</g>
+  <g opacity="${o('frame')}"><path d="M185 207 95 205 163 124M185 207 156 104M162 122 272 112M185 207 277 130" stroke="#fff" stroke-width="13"/><path d="M185 207 95 205 163 124M185 207 156 104M162 122 272 112M185 207 277 130" stroke="#d8262c" stroke-width="9"/><path d="M268 96 281 136Q290 172 305 205" stroke="#17151c" stroke-width="8"/><path d="M95 197 185 193M95 213 185 221" stroke="#17151c" stroke-width="2.5"/></g>
+  <g opacity="${o('pedals')}"><circle cx="185" cy="207" r="15" fill="#fff" stroke="${h('pedals')}" stroke-width="5"/><path d="M185 207 206 238M185 207 164 176" stroke="${h('pedals')}" stroke-width="6"/><path d="M193 240h27M151 174h27" stroke="${h('pedals')}" stroke-width="10"/></g>
+  <g opacity="${o('seat')}"><path d="M157 107 153 94" stroke="#6b6575" stroke-width="6"/><path d="M122 84q-2-9 10-8 22 5 58 7 8 2 4 8-24 2-36 9-20 6-32-3-4-6-4-13z" fill="${h('seat')}"/></g>
+  <g opacity="${o('bars')}"><path d="M268 97 265 84 296 79" stroke="#6b6575" stroke-width="7"/><path d="M296 79q28-3 28 17 0 21-28 22" stroke="${h('bars')}" stroke-width="9"/></g>
+  <g opacity="${o('brakes')}"><path d="M318 82q18-6 15 8l-9 30" stroke="${h('brakes')}" stroke-width="6"/><path d="M316 78q10-8 14 4" stroke="${h('brakes')}" stroke-width="10"/><path d="M328 76Q340 60 308 62T276 112L290 134" stroke="${h('brakes')}" stroke-width="2.5"/><path d="M280 137q14-9 24 3l-2 12M282 138l-1 13" stroke="${h('brakes')}" stroke-width="6"/></g></svg>`}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const pic=(img,alt='',lazy)=>`<div class="pic">${img.startsWith('bike')?bike(img.split(':')[1]):img.split('+').map((n,i)=>{const[s,x,y,r]=DIB[n];return`<span class="im" ${i?'':`role="img" aria-label="${esc(alt)}"`} ${lazy?`data-s="${s}"`:''} style="${lazy?'':`background-image:url(img/d${s}.webp);`}background-size:600% ${r*100}%;background-position:${x*20}% ${r>1?y/(r-1)*100:0}%"></span>`}).join('')}</div>`;
+const I=(d)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC={mic:I('<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4"/>'),stop:I('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>'),spk:I('<path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),l:I('<path d="M15 5l-7 7 7 7"/>'),r:I('<path d="M9 5l7 7-7 7"/>'),un:I('<path d="M4 5v5h5M4.500 10a8 8 0 1 1-.5 4"/>')};
+
+/* ───────── progreso ───────── */
+const KEY='ingles-progreso',KP='ingles-pos';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let P={i:{},w:{},r:{},s:{},d:{},...get(KEY,{})},pos=get(KP,{}),doc=null,tm,saving=false;
+// s: repaso espaciado [caja, fecha, hora] · d: ejercicios aprobados por día
+// i: mejor resultado de cada ejercicio · w: último resultado de cada palabra [nivel, hora, ejercicio] · r: vueltas de Tiempos
+function merge(a,b){const o={i:{...a.i},w:{...a.w},r:{...a.r},s:{...a.s},d:{...a.d}};for(const k in b.d||{})o.d[k]=Math.max(o.d[k]||0,b.d[k]);for(const k in b.s||{})if(!o.s[k]||b.s[k][2]>o.s[k][2])o.s[k]=b.s[k];
+  for(const k in b.i||{})o.i[k]=Math.max(o.i[k]??-1,b.i[k]);for(const k in b.r||{})o.r[k]=Math.max(o.r[k]||0,b.r[k]);
+  for(const k in b.w||{})if(!o.w[k]||b.w[k][1]>o.w[k][1])o.w[k]=b.w[k];return o}
+function save(){put(KEY,P);clearTimeout(tm);if(doc)tm=setTimeout(sync,1500)}
+async function sync(){if(!doc||saving)return;saving=true;try{const s=await doc.get();if(!s.metadata?.fromCache){const crudo=s.exists?s.data():{},before=await pasar(crudo);P=merge(P,before);put(KEY,P);if(JSON.stringify(merge({},crudo))!==JSON.stringify(merge({},P)))await doc.set(JSON.parse(JSON.stringify(P)));return true}}catch{}finally{saving=false}}
+const dia=(d=0)=>{const x=new Date();x.setDate(x.getDate()+d);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const META=10,SALTO=[1,3,7,16,35,90];
+const sumar=()=>{P.d[dia()]=(P.d[dia()]||0)+1};
+// una palabra o frase aprobada vuelve en 1, 3, 7, 16, 35 y 90 días; si falla en el repaso, empieza de nuevo
+const agenda=(id,bien)=>{const c=bien?Math.min((P.s[id]?.[0]??-1)+1,5):0;P.s[id]=[c,dia(SALTO[c]),Date.now()]};
+const rec=(id,n)=>{const antes=P.i[id]??-1;P.i[id]=Math.max(antes,n);if(n>=2){sumar();if(antes<2&&/-[wf][^-]*$/.test(id)&&IX.has(id))agenda(id,true)}};
+const toca=()=>Object.entries(P.s).filter(([k,v])=>v[1]<=dia()&&IX.has(k)).sort((a,b)=>a[1][1]<b[1][1]?-1:1).map(x=>x[0]);
+function racha(){let n=0,i=P.d[dia()]?0:-1;while(P.d[dia(i)]){n++;i--}return n}
+const CHICAS=new Set('a an the to of and in on at is are am i it for with as or by from be do'.split(' ')); // solas no tienen sentido para repasar
+const weak=()=>Object.entries(P.w).filter(([k,v])=>v[0]<2&&!CHICAS.has(k.toLowerCase())).sort((a,b)=>a[1][0]-b[1][0]||b[1][1]-a[1][1]).slice(0,24);
+
+/* ───────── voz que lee ───────── */
+let tts=null,noSynth=!('speechSynthesis'in window),sid=0;
+const GOOD=/samantha|ava|allison|zoe|google us|aria|jenny|guy|joelle|nicky/i;
+function voice(){const v=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));return v.find(x=>GOOD.test(x.name)&&/enhanced|premium|natural/i.test(x.name))||v.find(x=>GOOD.test(x.name))||null}
+function say(text,rate=.92,onW){const my=++sid;clearHi();
+  const alt=()=>{if(my!==sid)return;if(!tts)return status('Este navegador no tiene voz para leer en inglés.');tts.speak(text,{rate:Math.max(.7,rate),language:'en'}).catch(()=>{})};
+  if(noSynth)return alt();
+  const S=speechSynthesis;S.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+  let on=false,bd=false,t;
+  u.onstart=()=>{on=true;if(onW&&my===sid){const n=text.split(' ').length;let i=0;const step=()=>{if(bd||my!==sid||i>=n)return;onW(i++);t=setTimeout(step,330/rate)};t=setTimeout(step,250)}};
+  u.onboundary=e=>{if(!onW||my!==sid||e.name==='sentence')return;bd=true;onW(text.slice(0,e.charIndex).split(' ').length-1)};
+  u.onend=()=>{clearTimeout(t);if(my===sid)clearHi()};
+  S.speak(u);setTimeout(()=>{if(!on&&my===sid&&!S.speaking){noSynth=true;S.cancel();alt()}},1600)}
+const quiet=()=>{sid++;try{speechSynthesis.cancel()}catch{}try{tts?.stop()}catch{}clearHi()};
+const clearHi=()=>document.querySelectorAll('.hi').forEach(e=>e.classList.remove('hi'));
+const hi=i=>{clearHi();document.querySelectorAll('.words .w')[i]?.classList.add('hi')};
+
+/* ───────── oído: evalúa los sonidos en el teléfono ───────── */
+let oidoP=null,carga=0,permitido=false;
+const PESO=8.9e6;
+async function traer(u){const r=await fetch(u);if(!r.ok)throw Error(u);const rd=r.body?.getReader();if(!rd)return new Uint8Array(await r.arrayBuffer());const p=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;p.push(value);n+=value.length;carga+=value.length;aviso()}const u8=new Uint8Array(n);let o=0;for(const x of p){u8.set(x,o);o+=x.length}return u8}
+function oido(){return oidoP||=(async()=>{const base=new URL('voz/',document.baseURI).href,m={};
+  const[mo,wa]=await Promise.all([traer(base+'modelo.json'),traer(base+'motor.wasm')]);m['motor.wasm']=wa;
+  for(const[k,v]of Object.entries(JSON.parse(new TextDecoder().decode(mo)))){const b=atob(v),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);m[k]=u}
+  const[{default:crear},{crearOido}]=await Promise.all([import(base+'motor.js'),import(base+'oido.js')]);
+  // el motor pide sus archivos con fetch: se le entregan los ya bajados
+  const real=window.fetch;window.fetch=(u,...a)=>{const f=String(u).split('/').pop();return String(u).startsWith(base)?Promise.resolve(m[f]?new Response(m[f]):new Response('',{status:404})):real(u,...a)};
+  try{const M=await crear({wasmBinary:m['motor.wasm'].buffer,print(){},printErr(){}});return await crearOido(M,base)}finally{window.fetch=real}
+})().catch(e=>{oidoP=null;carga=0;throw e})}
+const aviso=()=>{if(prep)status(`Preparando el micrófono… ${Math.min(99,carga/PESO*100|0)}%`)};let prep=false;
+const limpia=e=>e.toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);
+const esperadas=x=>limpia(x.e).map(w=>({w,p:DIC[w],contra:x.otra?DIC[x.otra.toLowerCase()].map(p=>({p,t:`Sonó como «${x.otra}».`})):null}));
+
+/* ───────── estado y rutas ───────── */
+const $=document.getElementById('app');
+let sinMic=!navigator.mediaDevices?.getUserMedia,why='',G=null,listening=false,rec0=null,voz=null,Q=null,rev=null,ver={},busca='',acum=null;
+const goTo=h=>{if(location.hash.slice(1)===h)render();else location.hash=h};
+function route(){const h=location.hash.slice(1);if(h==='repaso')return{t:'repaso',l:{id:'repaso',n:'Para repasar',c:'#8fd0f5'},key:h};const[a,b]=h.split('-'),l=L.find(x=>x.id===a);return l&&TAB[b]&&tabsDe(l).includes(b)?{l,t:b,key:h}:null}
+function items(r){if(r.t==='palabras')return r.l.w;if(r.t==='frases')return r.l.f;
+  if(r.t==='repaso')return rev||=[...toca().slice(0,14).map(id=>({...IX.get(id),rv:1})),...weak().slice(0,10).map(([w,v])=>{const it=find(v[2]);return{pal:w,rv:1,id:'',e:w,s:it&&it.e.includes(' ')?`Sale en: ${it.e}`:it?.s||'',img:it?.img||'bike'}})];
+  if(r.t==='oido')return[...(r.l.par?.length?r.l.par.map((p,i)=>({id:r.l.id+'-o'+i,k:'par',e:p[(P.i[r.l.id+'-o'+i]??0)%2],ops:p,img:'ear'})):r.l.w.filter((w,i,a)=>a.findIndex(x=>x.img===w.img)===i).slice(0,4).map(w=>({id:w.id+'o',k:'pic',e:w.e,s:w.s,img:w.img}))),...r.l.f.slice(0,3).map(f=>({id:f.id+'o',k:'ord',e:f.e,s:f.s,img:f.img}))];
+  const k=P.r[r.l.id]||0;return conT(r.l).flatMap((f,i)=>[{f,k:'past',id:f.id+'p',img:f.img},{f,k:(i+k)%2?'going':'will',id:f.id+'t',img:f.img},...puedeNeg(f)?[{f,k:(i+k)%2&&!/^(I|We)$/.test(f.S)?'preg':'neg',id:f.id+'n',img:f.img}]:[]])}
+const puedeNeg=f=>!/\b(some|any|too|still|already|really|all|always|also|everything|everybody|nothing|nobody|no|almost|only|quite|both)\b/i.test(f.S+' '+f.R);
+const IX=new Map(L.flatMap(l=>[...l.w,...l.f]).map(x=>[x.id,x])),find=id=>IX.get(id);
+const nivel=x=>x.rv?x.hecho:P.i[x.id],paso=x=>nivel(x)>=2;
+const cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>/^(I|Tom|Mary)\b/.test(s)?s:s[0].toLowerCase()+s.slice(1);
+
+/* ───────── pantallas ───────── */
+const ids=(l,t)=>items({l,t}).map(x=>x.id);
+// verde = completo, amarillo = iniciado, gris = sin empezar
+function done(l,t){const a=(t?[t]:tabsDe(l)).flatMap(k=>ids(l,k)),n=a.filter(k=>P.i[k]>=2).length;return{n,m:a.length,st:n===a.length?3:a.some(k=>P.i[k]>=0)?2:0}}
+const bar=d=>`<span class="bar go${d.st}"></span>`;
+const tile=l=>{const d=done(l);return`<button class="tile" style="--f:${l.c}" data-a="go" data-v="${l.id}-palabras">${pic(l.i,'',1)}<b>${esc(l.n)}</b><small>${l.sp?esc(l.sp):d.st===3?'Completado':d.st?`${d.n} de ${d.m}`:'Sin empezar'}</small>${bar(d)}</button>`};
+const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.backgroundImage=`url(img/d${e.target.dataset.s}.webp)`;io.unobserve(e.target)}}),{rootMargin:'300px'});
+function lista(){const b=plano(busca.trim()),el=document.getElementById('lista');
+  if(b){const h=L.filter(l=>plano(l.n).includes(b)||l.sp&&plano(l.sp).includes(b)).sort((x,y)=>plano(y.n).startsWith(b)-plano(x.n).startsWith(b)).slice(0,60);el.innerHTML=h.length?`<div class="tiles">${h.map(tile).join('')}</div>`:'<p>No hay un tema con esa palabra. Prueba con otra, en inglés o en español.</p>'}
+  else el.innerHTML=cats.map((c,k)=>{const a=L.filter(l=>l.c0===c),n=a.filter(l=>done(l).st===3).length,v=ver[c]||a.length<8?a:a.slice(0,6);return`<section class="cat"><header><h2>${c}</h2><p>${n} de ${a.length} completados</p><span class="pg"><i style="width:${n/a.length*100}%"></i></span></header><div class="tiles">${v.map(tile).join('')}</div>${v.length<a.length?`<button class="btn more" data-a="ver" data-v="${k}">Ver los ${a.length}</button>`:''}</section>`}).join('');
+  el.querySelectorAll('.im[data-s]').forEach(e=>io.observe(e))}
+function home(){const m=(pos.last||'').split('-'),cl=L.find(l=>l.id===m[0]),wk=weak(),hoyN=P.d[dia()]||0,ra=racha(),rp=Math.min(14,toca().length)+Math.min(10,wk.length),n=L.filter(l=>done(l).st===3).length;
+  $.innerHTML=`<section class="hero"><div><div class="t"><h1>OnEnglish</h1><p style="margin-top:6px;font-weight:500">${n} de ${L.length} temas completados</p></div>${bike()}</div></section>
+  <div class="home"><section class="hoy"><h2>Hoy<span>${hoyN>=META?'Meta cumplida':`${hoyN} de ${META} ejercicios`}</span></h2>
+  <div class="dias">${[-6,-5,-4,-3,-2,-1,0].map(d=>{const n=P.d[dia(d)]||0,x=new Date();x.setDate(x.getDate()+d);return`<span class="${n>=META?'ya':n?'si':''}"><i></i>${'DLMMJVS'[x.getDay()]}</span>`}).join('')}</div>
+  <p style="font-size:15px">${ra?`Llevas ${ra} ${ra===1?'día':'días'} de racha.`:'Haz un ejercicio y empieza tu racha.'} ${rp?'Primero repasa, luego aprende algo nuevo.':''}</p>
+  <div class="ruta">${rp?`<button class="btn main" data-a="go" data-v="repaso">Repasar ${rp} ${rp===1?'pendiente':'pendientes'}${IC.r}</button>`:''}<button class="btn ${rp?'':'main'}" style="${rp?'background:var(--line)':''}" data-a="go" data-v="${cl?pos.last:'bici-palabras'}">${cl?`Seguir con ${esc(cl.n)}: ${TAB[m[1]].toLowerCase()}`:'Empezar con La bicicleta'}${IC.r}</button></div></section>
+  ${wk.length?`<h2>Palabras que te cuestan</h2><p style="color:var(--dim);font-size:15px">Te salieron en rojo o azul. Tócalas para oírlas.</p><div class="chips" style="margin-bottom:28px">${wk.slice(0,10).map(([w,v])=>`<button class="tag s${v[0]}" style="min-height:44px;padding:0 13px" data-a="word" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}
+  <input id="q" type="search" placeholder="Buscar un tema: dog, perro…" aria-label="Buscar un tema" autocomplete="off" value="${esc(busca)}"><div id="lista"></div>
+  <details class="guarda"><summary>Pasar mi progreso a otro teléfono o navegador</summary><p style="font-size:15px">Copia tu código aquí, abre la app en el otro lugar, pégalo en el cuadro y toca «Cargar».</p><button class="btn" style="width:100%;margin-top:10px" data-a="saca">Copiar mi código</button><textarea id="cod" aria-label="Código de progreso" placeholder="Pega tu código aquí"></textarea><button class="btn main" style="width:100%" data-a="mete">Cargar código</button></details>
+  <p class="cred">Frases de <a href="https://tatoeba.org">Tatoeba</a> (licencia CC BY 2.0 FR, algunas adaptadas). Dibujos Fluent Emoji de Microsoft (MIT). Evaluador SoundSwallower (MIT) con el diccionario CMU.</p></div>`;
+  lista();document.getElementById('q').oninput=e=>{busca=e.target.value;lista()}}
+
+function head(r){return`<div class="top"><button data-a="go" data-v="" aria-label="Volver al inicio">${IC.l}</button><h1>${esc(r.l.n)}${r.l.sp?` <span style="font-weight:400;color:var(--dim)">${esc(r.l.sp)}</span>`:''}</h1></div>${r.t==='repaso'?'':`<nav class="tabs">${tabsDe(r.l).map(k=>[k,TAB[k]]).map(([k,n])=>`<button data-a="go" data-v="${r.l.id}-${k}" aria-current="${k===r.t}">${n}${bar(done(r.l,k))}</button>`).join('')}</nav>`}`}
+const segs=(it,i)=>`<div class="seg">${it.map((x,j)=>{const n=nivel(x);return`<i class="${n>=0?'s'+n:''}${j===i?' now':''}"></i>`}).join('')}</div>`;
+const words=(e,g)=>`<div class="say">${e.split(' ').map((w,i)=>`<button class="w ${g?'s'+g[i].n:''}" data-a="word" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
+const NAME=['No reconocida','Falta práctica','Bien','Excelente'];
+
+function render(){quiet();stopMic(true);const r=route();if(!r){rev=null;G=null;return home()}
+  if(r.t!=='repaso')rev=null;
+  const it=items(r);let i=Math.min(pos[r.key]||0,it.length);const f=it.findIndex(x=>!paso(x));Q=Q&&Q.r===r.key?Q:null;if(f>=0&&i>f)i=pos[r.key]=f;if(r.t==='repaso'&&!it.length)return goTo('');if(r.t==='repaso'&&it.every(paso))i=it.length;
+  if(r.t!=='repaso')pos.last=r.key;put(KP,pos);document.documentElement.style.setProperty('--f',r.l.c);
+  if(i>=it.length)return end(r,it);
+  r.t==='tiempos'?tense(r,it,i):r.t==='oido'?oreja(r,it,i):speak(r,it,i)}
+const move=(d)=>{const r=route(),it=items(r),i=pos[r.key]||0;if(d>0&&!paso(it[i]))return;pos[r.key]=Math.max(0,Math.min(it.length,i+d));G=null;Q=null;acum=null;render();scrollTo(0,0);const q=items(r)[pos[r.key]];if(r.t==='oido'&&q)say(q.e,.9)};
+
+function speak(r,it,i){const x=it[i],one=!x.e.includes(' ');if(!sinMic&&!oidoP)setTimeout(()=>oido().catch(()=>{}),500);
+  $.innerHTML=`${head(r)}<section class="stage">${pic(x.img,x.s)}</section>
+  <section class="words" id="ws"><div>${words(x.e,G?.w)}<p>${esc(x.s)}${x.h?` · suena «${esc(x.h)}»`:''}</p>
+  <div class="hear"><button class="btn" data-a="hear">${IC.spk}Escuchar</button><button class="btn" data-a="slow">Más lento</button></div></div></section>
+  <section class="pan">${r.l.tip&&!G?`<p class="tip">${esc(r.l.tip)}</p>`:''}${segs(it,i)}<div class="cnt"><span>${one?'Palabra':'Frase'} ${i+1} de ${it.length}</span><span>Completadas: ${it.filter(paso).length}</span></div>
+  ${G?result():input(i,paso(x),one)}</section>`;}
+function input(i,ok,one){if(sinMic)return`<div class="no"><b>Aquí no puedo abrir el micrófono</b><p>La app de Claude lo tiene bloqueado para las páginas. Abre OnEnglish en Safari y ahí sí funciona. Para llevarte tu progreso, usa «Pasar mi progreso» al final del inicio.</p><button class="btn main" data-a="copiar">Copiar el enlace</button></div>`;
+  return`<div class="mic"><button class="arr" data-a="prev" aria-label="Anterior" ${i?'':'disabled'}>${IC.l}</button><button class="rec" id="rec" data-a="mic" aria-label="Hablar">${IC.mic}</button><button class="arr" data-a="next" aria-label="Siguiente" ${ok?'':'disabled'}>${IC.r}</button></div><div class="lv" id="lv" hidden><i></i></div><p class="st" id="st" role="status">${why||`Toca el micrófono y lee ${one?'la palabra':'la frase'} en voz alta`}</p>`}
+function result(){const bad=G.w.map((g,i)=>({...g,w:G.t[i]})).filter(g=>g.n<3&&(g.n<2||g.t)),pc=G.pc,sigue=paso(cur());
+  return`<div class="res" role="status"><b>${pc}%</b><span>${G.ok?pc>=92?'¡Excelente pronunciación!':'¡Aprobada! Ya se entiende todo.':`Te falta${G.w.filter(y=>y.n<2).length>1?'n':''}: <b style="font-size:inherit;letter-spacing:0">${G.t.filter((_,i)=>G.w[i].n<2).map(esc).join(', ')}</b>. Repite; las aprobadas se guardan.`}</span></div>
+  ${bad.length?`<div class="bad">${bad.map(b=>`<button data-a="word" data-v="${esc(b.w)}"><span class="tag s${b.n}">${esc(b.w)}</span><span>${b.t}</span>${IC.spk}</button>`).join('')}</div>`:''}
+  <div class="key">${[3,2,1,0].map(n=>`<span><i class="s${n}"></i>${NAME[n]}</span>`).join('')}</div>
+  <button class="btn" style="width:100%;margin-top:16px" data-a="mivoz">${IC.spk}Oír cómo la dije</button>
+  <div class="two" style="margin-top:10px"><button class="btn ${sigue?'':'main'}" data-a="again">${IC.un}Repetir</button><button class="btn ${sigue?'main':''}" data-a="next" ${sigue?'':'disabled'}>Siguiente${IC.r}</button></div>`}
+
+/* ───────── micrófono ───────── */
+const status=t=>{const e=document.getElementById('st');if(e)e.textContent=t};
+const cur=()=>{const r=route();return items(r)[pos[r.key]||0]};
+const pinta=n=>{document.getElementById('ws')?.classList.add('live');document.querySelectorAll('.words .w').forEach((e,i)=>e.classList.toggle('on',i<n))};
+// baja el audio a 16 kHz promediando
+function a16(b,sr,st){const k=sr/16000,o=[];let p=st.p;for(;p+k<=b.length;p+=k){let s=0,n=0;for(let j=Math.max(0,p|0);j<p+k;j++){s+=b[j];n++}o.push(s/n)}st.p=p-b.length;if(st.p<0)st.p=0;return Float32Array.from(o)}
+async function mic(){if(rec0)return rec0.listo?.();quiet();why='';voz=null;
+  const x=cur(),n=limpia(x.e).length,me=rec0={vivo:true};if(acum?.e!==x.e)acum=null;
+  const AC=window.AudioContext||window.webkitAudioContext,ac=me.ac=new AC();ac.resume();
+  prep=true;aviso();let O;
+  try{me.s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){prep=false;cerrar(me);if(rec0===me)rec0=null;if(e.name==='NotFoundError')why='No encontré un micrófono.';else if(window.claude&&!permitido)sinMic=true;else why='El micrófono está bloqueado. Dale permiso en los ajustes del navegador y toca otra vez.';return redraw()}
+  try{O=await oido()}catch{prep=false;cerrar(me);if(rec0===me)rec0=null;why='No pude cargar el evaluador. Revisa tu conexión y toca otra vez.';return redraw()}
+  prep=false;if(rec0!==me)return cerrar(me);
+  O.preparar(esperadas(x));O.empezar();me.O=O;listening=true;pinta(0);
+  const b=document.getElementById('rec');b.classList.add('on');b.innerHTML=IC.stop;b.setAttribute('aria-label','Parar');status('Escuchando…');const lv=document.getElementById('lv');lv.hidden=false;
+  const src=ac.createMediaStreamSource(me.s),pr=ac.createScriptProcessor(4096,1,1),st={p:0},buf=[];let tot=0,piso=1,ini=-1,fin=0,lit=0,cola=[],nc=0;
+  pr.onaudioprocess=e=>{if(!listening||rec0!==me)return;const a=a16(e.inputBuffer.getChannelData(0),ac.sampleRate,st);let s=0;for(const v of a)s+=v*v;const rms=Math.sqrt(s/a.length);
+    buf.push(a);tot+=a.length;if(tot>1600)piso=Math.min(piso*1.02,Math.max(rms,.0004));const habla=tot>1600&&rms>Math.max(.004,piso*3.2);
+    lv.firstChild.style.width=Math.min(100,rms*700)+'%';if(habla){if(ini<0)ini=tot-a.length;fin=tot}
+    cola.push(a);nc+=a.length;if(ini>=0&&nc>2400){const c=new Float32Array(nc);let o=0;for(const v of cola){c.set(v,o);o+=v.length}cola=[];nc=0;try{const k=O.oir(c);if(k>lit){lit=k;pinta(Math.min(lit,n))}}catch{}}
+    const calla=(tot-fin)/16000;if(ini>=0&&(lit>=n&&calla>.55||calla>1.5)||tot>16000*14||ini<0&&tot>16000*7)me.listo()};
+  src.connect(pr);pr.connect(ac.destination);
+  me.listo=()=>{if(!listening)return;listening=false;pr.disconnect();src.disconnect();cerrar(me);O.parar();
+    if(ini<0){rec0=null;why='No te escuché. Acércate un poco y habla más fuerte.';return redraw()}
+    pinta(n);b.classList.remove('on');b.innerHTML=IC.mic;b.disabled=true;lv.hidden=true;status('Evaluando pronunciación…');
+    setTimeout(()=>{if(rec0!==me)return;const all=new Float32Array(tot);let o=0;for(const v of buf){all.set(v,o);o+=v.length}
+      const a=all.slice(Math.max(0,ini-4800),Math.min(tot,fin+4000));let mx=0;for(const v of a)mx=Math.max(mx,Math.abs(v));const g=Math.min(30,.6/(mx||1));for(let i=0;i<a.length;i++)a[i]*=g;
+      let R;try{R=O.evaluar(a)}catch{rec0=null;why='No pude evaluar esa toma. Toca y repite.';return redraw()}rec0=null;voz=a;finish(x,R)},40)}}
+function cerrar(m){m.s?.getTracks().forEach(t=>t.stop());m.ac?.state!=='closed'&&m.ac?.close().catch(()=>{})}
+function stopMic(){const m=rec0;rec0=null;prep=false;if(m){listening=false;cerrar(m);m.O?.parar()}}
+function wav(a){const b=new DataView(new ArrayBuffer(44+a.length*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt()));w(0,'RIFF');b.setUint32(4,36+a.length*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,16000,true);b.setUint32(28,32000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,a.length*2,true);a.forEach((v,i)=>b.setInt16(44+i*2,Math.max(-1,Math.min(1,v))*32767,true));return new Blob([b],{type:'audio/wav'})}
+function redraw(){const r=route();if(r&&r.t!=='tiempos'){const it=items(r),i=pos[r.key]||0;if(i<it.length)speak(r,it,i)}}
+function finish(x,W){const t=x.e.split(' '),now=Date.now();
+  if(acum?.e===x.e&&W.filter(y=>y.n>=2).length>=W.length/2)W=W.map((y,i)=>y.n<2&&acum.W[i].n>=2?{...acum.W[i],antes:1}:y);
+  if(W.filter(y=>y.n>=2).length>=W.length/2)acum={e:x.e,W};
+  G={t,w:W,ok:W.every(y=>y.n>=2),pc:Math.round(W.reduce((s,y)=>s+(y.pc||0),0)/W.length)};
+  t.forEach((w,i)=>{const k=/^(I|Tom|Mary)$/.test(w)?w:w.toLowerCase().replace(/[^a-z' ]/g,'');P.w[k]=[W[i].n,now,x.id||P.w[k]?.[2]||'']});
+  if(x.rv){if(G.ok){x.hecho=G.pc>=92?3:2;sumar()}else x.fallo=1;if(x.id&&(G.ok||x.fallo===1&&!x.anot)){agenda(x.id,G.ok&&!x.fallo);x.anot=1}}
+  else if(x.id)rec(x.id,G.ok?(G.pc>=92?3:2):Math.min(1,Math.min(...W.map(y=>y.n))));save();redraw()}
+
+/* ───────── yesterday / tomorrow ───────── */
+const tok=s=>low(s).split(' ');
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// frase que hay que formar en cada paso
+const forma=(f,k)=>{const j=(...a)=>a.filter(Boolean).join(' '),be=f.B==='be';return k==='neg'?(be?j(f.S,f.P+"n't",f.R):j(f.S,"didn't",f.B,f.R)):k==='preg'?(be?j(f.P,low(f.S),f.R):j('did',low(f.S),f.B,f.R)):f[k]};
+function setup(q){const f=q.f,a=tok(forma(f,q.k)),isBe=f.B==='be';
+  let d=q.k==='past'?[f.V,isBe?(f.P==='was'?'were':'was'):/ed$/.test(f.P)?'did':f.B+(f.B.endsWith('e')?'d':'ed'),'will']:q.k==='neg'?(isBe?["didn't",f.P==='was'?"weren't":"wasn't",f.V]:[f.P,f.V,"wasn't"]):q.k==='preg'?(isBe?['did',f.P==='was'?'were':'was',f.V]:[f.P,f.V,'was']):q.k==='will'?[f.V,f.P,'was']:['will',f.P,f.be==='are'?'is':'are'];
+  d=[...new Set(d)].filter(w=>!a.includes(w)).slice(0,3);
+  Q={r:route().key,id:q.id,k:q.k,a,pool:shuf([...a,...d]),pick:[],tries:0,st:'',hint:false}}
+function rule(q){const f=q.f,be=f.B==='be';
+  if(q.k==='neg')return be?`Con am, is, are se niega con ${f.P}n't (${f.P} not). Aquí no se usa didn't.`:`Para negar en pasado: didn't + verbo base. El pasado ya está en «didn't», por eso se dice didn't ${f.B}${f.P!==f.B?`, no «didn't ${f.P}»`:''}.`;
+  if(q.k==='preg')return be?`Con ${f.V}, la pregunta empieza con ${cap(f.P)}. No se usa did.`:`La pregunta en pasado empieza con Did y el verbo vuelve a su forma base: ${f.B}${f.P!==f.B?`, no «${f.P}»`:''}.`;
+  if(q.k==='past'){if(f.B==='be')return`Con «${f.V}» el pasado es «${f.P}». I, he, she, it usan was; you, we, they usan were.`;
+    if(/ed$/.test(f.P))return`Verbo regular: el pasado termina en -ed. ${cap(f.B)} → ${f.P}. No lleva was.`;
+    return f.P===f.B?(f.B==='read'?'Read se escribe igual en pasado, pero suena «red».':`${cap(f.B)} no cambia en pasado: ${f.B} → ${f.P}.`):`Verbo irregular: ${f.B} → ${f.P}. No lleva was, cambia la palabra.`}
+  return q.k==='will'?`Will + verbo base: will ${f.B}. Sirve para decisiones del momento, promesas y predicciones.`:`${cap(f.be)} going to + verbo base: ${f.be} going to ${f.B}. Sirve para planes que ya tenías.`}
+const fut=q=>q.k==='will'||q.k==='going',T0=q=>fut(q)?'Tomorrow':'Yesterday';
+const full=q=>q.k==='preg'?`${cap(forma(q.f,'preg'))} yesterday?`:`${T0(q)}, ${low(forma(q.f,q.k))}.`;
+// cómo lo dice la gente al hablar
+const corto=q=>{const f=q.f;if(!/^(I|You|He|She|It|We|They)$/.test(f.S))return'';if(q.k==='will')return`${f.S}'ll ${f.B} ${f.R}`;if(q.k==='going')return`${f.S}${f.S==='I'?"'m":f.be==='is'?"'s":"'re"} going to ${f.B} ${f.R}`;return''};
+const loud=(q,s)=>q.k==='past'&&q.f&&q.f.P==='read'?s.replace(/\bread\b/,'red'):s;
+function tense(r,it,i){const q=it[i],f=q.f;if(!Q||Q.id!==q.id||Q.k!==q.k)setup(q);const ok=Q.st==='ok',es=!f.E||q.k==='neg'||q.k==='preg'?'':`${q.k==='past'?'Ayer':'Mañana'}, ${f.E[{past:1,will:2,going:3}[q.k]].replace(/^./,c=>c.toLowerCase())}.`;
+  const other=q.k==='will'?'going':'will';
+  $.innerHTML=`${head(r)}<section class="stage">${pic(f.img,f.s)}</section>
+  <section class="words"><div>${words(f.e)}<p>${esc(f.s)}</p><div class="hear"><button class="btn" data-a="hear">${IC.spk}Escuchar</button><button class="btn" data-a="slow">Más lento</button></div></div></section>
+  <section class="pan">${segs(it,i)}<div class="cnt"><span>${{past:'Pasado',neg:'Pasado, negativo',preg:'Pasado, pregunta'}[q.k]||'Futuro'}, ${i+1} de ${it.length}</span><span>Completadas: ${it.filter(y=>P.i[y.id]>=2).length}</span></div>
+  <p class="conv">${q.k==='neg'?`Di que no pasó: <em>Yesterday,</em> …`:q.k==='preg'?`Hazla pregunta: … <em>yesterday?</em>`:`Conviértela: <em>${T0(q)},</em> …`}${fut(q)?`<small>Esta vez con <b>${q.k==='will'?'will':'going to'}</b></small>`:''}</p>
+  <div class="box ${ok?'ok':''}">${Q.pick.length?Q.pick.map((p,j)=>`<button class="wd ${Q.st?(Q.pool[p]===Q.a[j]?'s3':'s0'):''}" data-a="unpick" data-v="${j}" ${ok?'data-w="1"':''}>${Q.pool[p]}</button>`).join(''):'Tu frase aparecerá aquí'}</div>
+  ${ok?'':`<div class="pool">${Q.pool.map((w,j)=>`<button class="wd" data-a="pick" data-v="${j}" ${Q.pick.includes(j)?'disabled':''}>${w}</button>`).join('')}</div>`}
+  <div role="status">${ok?`<div class="note"><b>${Q.shown?'Esta es la respuesta':'¡Correcto!'}</b><p>${esc(full(q))}${es?`<br>${esc(es)}`:''}</p><p>${rule(q)}</p>${fut(q)?`<p>También se dice: ${esc(low(f[other]))}.</p>`:''}${corto(q)?`<p>Al hablar se acorta: <b style="display:inline;font-size:inherit">${esc(corto(q))}</b>.</p>`:''}</div>`
+   :Q.st==='bad'?`<div class="note"><b>Todavía no</b><p>${Q.msg}</p></div>`:Q.hint?`<div class="note"><b>Pista</b>${es?`<p>${esc(es)}</p>`:''}<p>${rule(q)}</p></div>`:''}</div>
+  ${ok?`<div class="two"><button class="btn" data-a="full">${IC.spk}Escuchar</button>${paso(q)?`<button class="btn main" data-a="next">${q.k==='past'?'Ahora a futuro':fut(q)&&it[i+1]?.f===f?(it[i+1].k==='neg'?'Ahora en negativo':'Ahora en pregunta'):'Siguiente'}${IC.r}</button>`:'<button class="btn main" data-a="retry">Ahora hazla tú</button>'}</div>`
+  :`<div class="act"><button class="btn main" data-a="check" ${Q.pick.length?'':'disabled'}>Comprobar</button><button class="btn" data-a="clear" aria-label="Borrar y empezar de nuevo">${IC.un}</button></div>
+  <div class="two" style="margin-top:4px;grid-template-columns:1fr 1fr"><button class="lnk" data-a="hint">Ver una pista</button>${Q.tries>1?'<button class="lnk" data-a="show">Ver la respuesta</button>':paso(q)?'<button class="lnk" data-a="next">Siguiente</button>':i?'<button class="lnk" data-a="prev">Volver a la anterior</button>':''}</div>`}</section>`}
+/* ───────── oído ───────── */
+function oreja(r,it,i){const x=it[i];if(!Q||Q.id!==x.id){Q={r:r.key,id:x.id,k:x.k,mal:[],st:'',tries:0};
+    if(x.k==='pic'){const otros=shuf([...new Set([...L.filter(l=>l.c0===r.l.c0&&!l.tip).map(l=>l.i),...r.l.w.map(w=>w.img)])].filter(k=>k!==x.img&&(r.l.id==='bici')===k.startsWith('bike:')&&!r.l.w.some(w=>w.img===k&&w.s===x.s))).slice(0,3);if(otros.length<3)otros.push(...shuf(T.filter(t=>t.i&&t.i!==x.img&&!otros.includes(t.i)).map(t=>t.i)).slice(0,3-otros.length));Q.ops=shuf([x.img,...otros])}
+    else if(x.k==='par')Q.ops=x.ops;else{const a=tok(x.e);Q.a=a;Q.pool=shuf([...a]);if(a.length>2&&Q.pool.join()===a.join())Q.pool.reverse();Q.pick=[]}}
+  const ok=Q.st==='ok',ord=x.k==='ord';
+  $.innerHTML=`${head(r)}<section class="stage"><div class="oye"><button class="rec" data-a="oir" aria-label="Escuchar">${IC.spk}</button><p>${ok?`${esc(x.e)}${x.s?`: ${esc(x.s)}`:''}`:ord?'Escucha y arma la frase':x.k==='par'?'¿Cuál de las dos oyes?':'Escucha y toca el dibujo'}</p></div></section>
+  <section class="pan">${r.l.tip?`<p class="tip">${esc(r.l.tip)}</p>`:''}${segs(it,i)}<div class="cnt"><span>Oído, ${i+1} de ${it.length}</span><span>Completadas: ${it.filter(paso).length}</span></div>
+  ${ord?`<div class="box ${ok?'ok':''}">${Q.pick.length?Q.pick.map((p,j)=>`<button class="wd ${Q.st?(Q.pool[p]===Q.a[j]?'s3':'s0'):''}" data-a="unpick" data-v="${j}" ${ok?'data-w="1"':''}>${esc(Q.pool[p])}</button>`).join(''):'Tu frase aparecerá aquí'}</div>${ok?'':`<div class="pool">${Q.pool.map((w,j)=>`<button class="wd" data-a="pick" data-v="${j}" data-mudo="1" ${Q.pick.includes(j)?'disabled':''}>${esc(w)}</button>`).join('')}</div>`}`
+   :`<div class="ops">${Q.ops.map((o,j)=>`<button class="op ${ok&&(x.k==='par'?o===x.e:o===x.img)?'bien':Q.mal.includes(j)?'mal':''}" data-a="elige" data-v="${j}" ${ok||Q.mal.includes(j)?'disabled':''} aria-label="Opción ${j+1}">${x.k==='par'?esc(o):pic(o)}</button>`).join('')}</div>`}
+  <div role="status">${ok?`<div class="note"><b>¡Eso es!</b><p>${esc(x.e)}${x.s?` = ${esc(x.s)}`:''}</p></div>`:Q.st==='bad'?`<div class="note"><b>Todavía no</b><p>${ord?'Lo verde va bien. Escúchala otra vez y corrige lo rojo.':'Escúchala otra vez y prueba con otra.'}</p></div>`:''}</div>
+  ${ok?`<button class="btn main" style="width:100%;margin-top:16px" data-a="next">Siguiente${IC.r}</button>`:`<div class="${ord?'act':''}" ${ord?'':'style="margin-top:16px"'}>${ord?`<button class="btn main" data-a="checko" ${Q.pick.length===Q.a.length?'':'disabled'}>Comprobar</button><button class="btn" data-a="clear" aria-label="Borrar y empezar de nuevo">${IC.un}</button>`:''}</div><div class="two" style="margin-top:10px;grid-template-columns:1fr 1fr"><button class="btn" data-a="prev" ${i?'':'disabled'}>${IC.l}Anterior</button><button class="btn" data-a="oirl">Más lento</button></div>`}</section>`}
+function check(){const r=route(),q=items(r)[pos[r.key]||0],m=Q.pick.map(p=>Q.pool[p]),s=m.join(' ');
+  if(s===Q.a.join(' ')){Q.st='ok';rec(q.id,Q.shown?1:Q.tries?2:3);save();render();say(loud(q,full(q).replace(/\.$/,'')));return}
+  Q.tries++;Q.st='bad';const f=q.f;
+  Q.msg=q.k==='going'&&s===tok(f.will).join(' ')?'Tu frase es correcta en inglés, pero esta vez toca practicar going to.'
+   :m.length<Q.a.length?'Falta alguna palabra. Lo que está en verde va bien.'
+   :q.k==='past'&&m.includes(f.V)&&f.V!==f.P?`«${f.V}» es presente. Busca la forma del pasado.`
+   :(q.k==='neg'||q.k==='preg')&&f.B!=='be'&&(m.includes(f.P)&&f.P!==f.B||m.includes(f.V)&&f.V!==f.B)?`Con ${q.k==='neg'?"didn't":'did'} el verbo va en su forma base: ${f.B}.`
+   :fut(q)&&(m.includes(f.P)&&f.P!==f.B||m.includes(f.V)&&f.V!==f.B)?'En futuro el verbo va en su forma base, sin cambios.'
+   :'Las palabras en rojo no van en ese lugar. Tócalas para quitarlas.';render()}
+
+function end(r,it){const ok=it.filter(paso).length,ks=r.t==='repaso'?[]:tabsDe(r.l),nx=ks[ks.indexOf(r.t)+1],nl=L[(L.indexOf(r.l)+1)%L.length];
+  const go=r.t==='repaso'?['','Volver al inicio']:nx?[`${r.l.id}-${nx}`,`Pasar a ${TAB[nx].toLowerCase()}`]:[`${nl.id}-palabras`,`Seguir con ${nl.n}`];
+  $.innerHTML=`${head(r)}<section class="stage">${pic(it[0].img)}</section><section class="end"><h2>${ok===it.length?'¡Todo completado!':'Llegaste al final'}</h2><p>${ok} de ${it.length} completadas.${ok<it.length?' Repite para completar las que faltan.':''}</p>${segs(it,-1)}
+  <button class="btn main" data-a="go" data-v="${go[0]}">${go[1]}${IC.r}</button>${r.t==='repaso'?'':`<button class="btn" data-a="restart">${r.t==='tiempos'?'Otra vuelta, con las formas cambiadas':'Repetir desde el principio'}</button>`}</section>`}
+
+/* ───────── toques ───────── */
+const A={go(v){G=null;Q=null;acum=null;if(route()?.t!==undefined||v){const n=v==='repaso';if(n){rev=null;pos.repaso=0}const it=v&&!n&&pos[v];if(it){const l=L.find(x=>x.id===v.split('-')[0]),len=items({l,t:v.split('-')[1]}).length;if(it>=len)pos[v]=0}}goTo(v);scrollTo(0,0);if(v.endsWith('-oido')){const l=L.find(x=>x.id===v.split('-')[0]),q=items({l,t:'oido'})[pos[v]||0];if(q)setTimeout(()=>say(q.e,.9),60)}},
+  word(v){say(v,.8)},
+  hear(){const x=cur();say(x.e||x.f.e,.92,hi)},slow(){const x=cur();say(x.e||x.f.e,.6,hi)},
+  full(){const x=cur();say(loud(x,full(x)))},oir(){say(cur().e,.9)},oirl(){say(cur().e,.6)},
+  elige(v){const x=cur(),o=Q.ops[+v],bien=x.k==='par'?o===x.e:o===x.img;if(bien){Q.st='ok';rec(x.id,Q.tries?2:3);save()}else{Q.tries++;Q.st='bad';Q.mal.push(+v)}const s=Q.st;render();if(s==='bad')say(x.e,.75)},
+  checko(){const x=cur();if(Q.pick.map(p=>Q.pool[p]).join(' ')===Q.a.join(' ')){Q.st='ok';rec(x.id,Q.tries?2:3);save();render();say(x.e,.9)}else{Q.tries++;Q.st='bad';render();say(x.e,.75)}},
+  mic,prev(){move(-1)},next(){move(1)},again(){G=null;redraw();mic()},retry(){Q=null;render()},ver(v){ver[cats[v]]=1;lista()},
+  saca(v,b){const c=btoa(unescape(encodeURIComponent(JSON.stringify(P))));navigator.clipboard.writeText(c).then(()=>b.textContent='Código copiado',()=>{document.getElementById('cod').value=c;b.textContent='Cópialo del cuadro'})},
+  mete(v,b){try{P=merge(P,JSON.parse(decodeURIComponent(escape(atob(document.getElementById('cod').value.trim())))));save();home()}catch{b.textContent='Ese código no está completo'}},
+  mivoz(){quiet();if(voz){const a=new Audio(URL.createObjectURL(wav(voz)));a.play().catch(()=>{})}},
+  copiar(v,b){navigator.clipboard.writeText('https://emmanuel12334.github.io/OnEnglish/').then(()=>b.textContent='Copiado. Pégalo en Safari',()=>b.textContent='emmanuel12334.github.io/OnEnglish')},
+  pick(v,b){if(Q.st==='bad')Q.st='';const j=+v;Q.pick.push(j);const w=Q.pool[j];render();if(!b.dataset.mudo)say(loud(cur(),w),.85)},
+  unpick(v,b){if(b.dataset.w)return say(loud(cur(),b.textContent),.8);Q.pick.splice(+v,1);Q.st='';render()},
+  clear(){Q.pick=[];Q.st='';render()},check,hint(){Q.hint=true;Q.st='';render()},
+  show(){const u=[];Q.pick=Q.a.map(w=>{const j=Q.pool.findIndex((x,k)=>x===w&&!u.includes(k));u.push(j);return j});Q.shown=true;check()},
+  restart(){const r=route();if(r.t==='tiempos'){P.r[r.l.id]=(P.r[r.l.id]||0)+1;save()}pos[r.key]=0;G=Q=acum=null;render();scrollTo(0,0)}};
+$.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
+addEventListener('hashchange',()=>{G=null;Q=null;render()});
+if(!noSynth)speechSynthesis.getVoices();
+// el progreso guardado con la numeración anterior pasa a las mismas frases de ahora
+let VJ=null;const viejas=o=>Object.keys(o.i||{}).some(k=>/-[fw]\d[pt]?$/.test(k)&&!L[0].c0.includes(L.find(l=>l.id===k.split('-')[0])?.c0));
+async function pasar(o){if(!viejas(o))return o;VJ||=await bajar('datos/viejo.json').catch(()=>({}));const i={};for(const k in o.i){const m=k.match(/^(.+-[fw]\d)([pt]?)$/),v=m&&VJ[m[1]];if(v)i[v+m[2]]=o.i[k];else if(!m||L.find(l=>l.id===k.split('-')[0])?.c0==='Para empezar')i[k]=o.i[k]}return{...o,i}}
+P=await pasar(P);put(KEY,P);
+render();
+
+/* ───────── lo que da la app de Claude ───────── */
+(async()=>{const c=window.claude;if(!c?.use)return;
+  c.use('tts').then(t=>tts=t).catch(()=>{});
+  c.use('permissions').then(async p=>{const s=p?.state&&await p.state('microphone');if(s==='granted')permitido=true;if(s==='unavailable'){sinMic=true;if(!G)redraw()}}).catch(()=>{});
+  try{const[db,u]=await Promise.all([c.use('db'),c.use('user')]);const id=db&&u&&await u.id();if(!id)return;doc=db.doc(`data/users/${id}/progress`);if(await sync()&&!route())home()}catch{}})();
+})();
+</script>
+<script>
+if('serviceWorker'in navigator){let habia=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js');
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(habia&&!document.querySelector('.rec.on'))location.reload();habia=true});
+navigator.storage?.persist?.()}
+</script>
+</body>
+</html>
